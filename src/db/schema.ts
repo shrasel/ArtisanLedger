@@ -46,8 +46,11 @@ export const organizations = sqliteTable('organizations', {
   defaultTaxRateBasisPoints: integer('default_tax_rate_basis_points').default(0),
 
   // Email Dispatch & Testing Configuration
-  emailDeliveryProvider: text('email_delivery_provider').default('RESEND'), // 'RESEND' | 'GMAIL_SMTP'
+  emailDeliveryProvider: text('email_delivery_provider').default('RESEND'), // 'RESEND' | 'GMAIL_SMTP' | 'CUSTOM_SMTP'
   resendApiKey: text('resend_api_key'),
+  smtpHost: text('smtp_host'),
+  smtpPort: integer('smtp_port').default(587),
+  smtpSecure: integer('smtp_secure').default(0), // 1 = SSL/TLS (465), 0 = STARTTLS (587)
   smtpUser: text('smtp_user'),
   smtpPass: text('smtp_pass'),
   emailFrom: text('email_from').default("Artisan Ledger <onboarding@resend.dev>"),

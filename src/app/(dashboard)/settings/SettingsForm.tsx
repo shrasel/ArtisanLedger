@@ -63,7 +63,11 @@ export function SettingsForm({
       organization.remittanceStubLabel ??
       'TEAR-OFF REMITTANCE ADVICE / WIRE INSTRUCTIONS',
     emailDeliveryProvider:
-      (organization.emailDeliveryProvider as 'RESEND' | 'GMAIL_SMTP') || 'GMAIL_SMTP',
+      (organization.emailDeliveryProvider as 'RESEND' | 'GMAIL_SMTP' | 'CUSTOM_SMTP') ||
+      'GMAIL_SMTP',
+    smtpHost: organization.smtpHost || '',
+    smtpPort: organization.smtpPort || 587,
+    smtpSecure: organization.smtpSecure === 1 ? 1 : 0,
     smtpUser:
       organization.smtpUser ||
       organization.testRecipientEmail ||
@@ -644,23 +648,34 @@ export function SettingsForm({
               </div>
             </div>
 
-            {/* Provider Toggle: Gmail SMTP vs Resend API */}
-            <div className="inline-flex bg-obsidian border border-obsidian-border rounded-[2px] p-0.5 self-start sm:self-auto shrink-0">
+            {/* Provider Toggle: Gmail SMTP vs Custom SMTP vs Resend API */}
+            <div className="inline-flex flex-wrap bg-obsidian border border-obsidian-border rounded-[2px] p-0.5 self-start sm:self-auto shrink-0">
               <button
                 type="button"
                 onClick={() => handleChange('emailDeliveryProvider', 'GMAIL_SMTP')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                   formData.emailDeliveryProvider === 'GMAIL_SMTP'
                     ? 'bg-bone text-obsidian font-bold shadow-xs'
                     : 'text-ink-ghost hover:text-paper'
                 }`}
               >
-                <span>Gmail SMTP (Full CC/BCC)</span>
+                <span>Gmail SMTP</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleChange('emailDeliveryProvider', 'CUSTOM_SMTP')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                  formData.emailDeliveryProvider === 'CUSTOM_SMTP'
+                    ? 'bg-bone text-obsidian font-bold shadow-xs'
+                    : 'text-ink-ghost hover:text-paper'
+                }`}
+              >
+                <span>Custom SMTP</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleChange('emailDeliveryProvider', 'RESEND')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                   formData.emailDeliveryProvider === 'RESEND'
                     ? 'bg-bone text-obsidian font-bold shadow-xs'
                     : 'text-ink-ghost hover:text-paper'
@@ -670,6 +685,156 @@ export function SettingsForm({
               </button>
             </div>
           </div>
+
+          {/* CUSTOM SMTP FORM */}
+          {formData.emailDeliveryProvider === 'CUSTOM_SMTP' && (
+            <div className="space-y-4">
+              <div className="p-3.5 bg-obsidian/40 border border-obsidian-border rounded-[2px] text-xs text-bone-dark leading-relaxed space-y-2">
+                <div>
+                  <span className="font-bold text-paper block mb-0.5">
+                    ✓ Office &amp; Custom Domain SMTP (Full To, CC, BCC):
+                  </span>
+                  Send directly from your office or custom domain via Microsoft 365, Zoho, cPanel, Fastmail, or any standard SMTP server.
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="text-[10px] font-mono uppercase text-ink-ghost">Quick Presets:</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((p) => ({
+                        ...p,
+                        smtpHost: 'smtp.office365.com',
+                        smtpPort: 587,
+                        smtpSecure: 0,
+                      }))
+                    }
+                    className="px-2 py-0.5 text-[10px] font-mono bg-obsidian border border-obsidian-border text-paper hover:border-bone rounded-[1px]"
+                  >
+                    Microsoft 365 (587)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((p) => ({
+                        ...p,
+                        smtpHost: 'smtp.zoho.com',
+                        smtpPort: 465,
+                        smtpSecure: 1,
+                      }))
+                    }
+                    className="px-2 py-0.5 text-[10px] font-mono bg-obsidian border border-obsidian-border text-paper hover:border-bone rounded-[1px]"
+                  >
+                    Zoho Mail (465)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((p) => ({
+                        ...p,
+                        smtpHost: 'smtp.mail.me.com',
+                        smtpPort: 587,
+                        smtpSecure: 0,
+                      }))
+                    }
+                    className="px-2 py-0.5 text-[10px] font-mono bg-obsidian border border-obsidian-border text-paper hover:border-bone rounded-[1px]"
+                  >
+                    iCloud (587)
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                    SMTP Server Host *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. smtp.office365.com or mail.yourdomain.com"
+                    value={formData.smtpHost}
+                    onChange={(e) => handleChange('smtpHost', e.target.value)}
+                    className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                    SMTP Port *
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={65535}
+                    value={formData.smtpPort}
+                    onChange={(e) => {
+                      const portVal = parseInt(e.target.value, 10) || 587;
+                      setFormData((p) => ({
+                        ...p,
+                        smtpPort: portVal,
+                        smtpSecure: portVal === 465 ? 1 : 0,
+                      }));
+                    }}
+                    className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                    Encryption Mode
+                  </label>
+                  <select
+                    value={formData.smtpSecure}
+                    onChange={(e) => handleChange('smtpSecure', parseInt(e.target.value, 10))}
+                    className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
+                  >
+                    <option value={0}>STARTTLS (Port 587)</option>
+                    <option value={1}>SSL / TLS (Port 465)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                    SMTP Username / Office Email *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="you@yourcompany.com"
+                    value={formData.smtpUser}
+                    onChange={(e) => handleChange('smtpUser', e.target.value)}
+                    className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                    SMTP Password / App Password *
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="Enter mailbox or app password"
+                    value={formData.smtpPass}
+                    onChange={(e) => handleChange('smtpPass', e.target.value)}
+                    className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                    Default Quick-Test Recipient
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="you@yourcompany.com"
+                    value={formData.testRecipientEmail}
+                    onChange={(e) => handleChange('testRecipientEmail', e.target.value)}
+                    className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* GMAIL SMTP FORM */}
           {formData.emailDeliveryProvider === 'GMAIL_SMTP' && (

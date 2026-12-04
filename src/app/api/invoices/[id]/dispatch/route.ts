@@ -36,6 +36,7 @@ export async function POST(
       bcc?: string[];
       subject?: string;
       customMessage?: string;
+      portalOnly?: boolean;
     } = {};
 
     try {
@@ -91,23 +92,44 @@ export async function POST(
       ? customBody.bcc.map((e) => e.trim()).filter(Boolean)
       : [];
 
-    // Generate fresh passcode & token if needed
+    // Generate fresh passcode & token in memory first (committed only on success)
     const rawPin = generatePasscode();
     const hashedPin = await hashPasscode(rawPin);
     const accessToken = invoice.accessToken || generateAccessToken(24);
     const now = new Date().toISOString();
 
-    await db
-      .update(invoices)
-      .set({
-        accessPasscode: hashedPin,
-        accessToken,
-        status: 'SENT',
-        sentAt: now,
-      })
-      .where(eq(invoices.id, id));
+    // Construct view URL
+    const envAppUrl = (process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL)?.replace(/\/$/, '');
+    const host = req.headers.get('host') || 'localhost:3005';
+    const protocol = host.includes('localhost') ? 'http' : 'https';
+    const viewUrl = envAppUrl ? `${envAppUrl}/view/${accessToken}` : `${protocol}://${host}/view/${accessToken}`;
 
-    // Render US Letter PDF buffer to attach directly to the dispatched email
+    // Branch A: Explicit Manual Portal Link & PIN Generation (Do not send email)
+    if (customBody.portalOnly) {
+      await db
+        .update(invoices)
+        .set({
+          accessPasscode: hashedPin,
+          accessToken,
+          status: 'SENT',
+          sentAt: now,
+        })
+        .where(eq(invoices.id, id));
+
+      return NextResponse.json({
+        success: true,
+        passcode: rawPin,
+        accessToken,
+        viewUrl,
+        recipients: { to: [], cc: [], bcc: [] },
+        provider: 'PORTAL_ONLY',
+        portalOnly: true,
+        simulated: false,
+        emailError: null,
+      });
+    }
+
+    // Branch B: Standard Email Dispatch — render PDF & send email BEFORE updating DB status/PIN
     let pdfBuffer: Buffer | undefined;
     try {
       const updatedInvoice = { ...invoice, status: 'SENT' as const, accessToken };
@@ -130,12 +152,6 @@ export async function POST(
     } catch (pdfErr) {
       console.error('Warning: Failed to render PDF attachment for email:', pdfErr);
     }
-
-    // Construct view URL
-    const envAppUrl = (process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL)?.replace(/\/$/, '');
-    const host = req.headers.get('host') || 'localhost:3005';
-    const protocol = host.includes('localhost') ? 'http' : 'https';
-    const viewUrl = envAppUrl ? `${envAppUrl}/view/${accessToken}` : `${protocol}://${host}/view/${accessToken}`;
 
     const senderDisplayName =
       session.organization.letterheadTitle ||
@@ -173,10 +189,40 @@ export async function POST(
       customMessage: customBody.customMessage,
       resendApiKeyOverride: session.organization.resendApiKey,
       emailFromOverride: session.organization.emailFrom,
-      deliveryProvider: (session.organization.emailDeliveryProvider as 'RESEND' | 'GMAIL_SMTP') || 'RESEND',
+      deliveryProvider:
+        (session.organization.emailDeliveryProvider as 'RESEND' | 'GMAIL_SMTP' | 'CUSTOM_SMTP') ||
+        'RESEND',
+      smtpHost: session.organization.smtpHost,
+      smtpPort: session.organization.smtpPort,
+      smtpSecure: session.organization.smtpSecure,
       smtpUser: session.organization.smtpUser,
       smtpPass: session.organization.smtpPass,
     });
+
+    // Abort DB mutation if email delivery failed
+    if (!emailRes.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            emailRes.error ||
+            'Email delivery failed. Please verify your email provider settings.',
+          provider: emailRes.provider || 'UNKNOWN',
+        },
+        { status: 502 }
+      );
+    }
+
+    // Commit SENT status & passcode only after email delivery succeeded
+    await db
+      .update(invoices)
+      .set({
+        accessPasscode: hashedPin,
+        accessToken,
+        status: 'SENT',
+        sentAt: now,
+      })
+      .where(eq(invoices.id, id));
 
     return NextResponse.json({
       success: true,
@@ -188,8 +234,10 @@ export async function POST(
         cc: ccRecipients,
         bcc: bccRecipients,
       },
+      provider: emailRes.provider || 'RESEND',
+      portalOnly: false,
       simulated: emailRes.simulated || false,
-      emailError: emailRes.error || null,
+      emailError: null,
     });
   } catch (err: unknown) {
     console.error('Dispatch invoice error:', err);

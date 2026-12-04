@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Send,
   X,
@@ -11,6 +12,7 @@ import {
   ShieldCheck,
   AlertCircle,
   Eye,
+  KeyRound,
 } from 'lucide-react';
 import type { Organization, Client } from '@/db/schema';
 import type { EditableItem } from './LineItemEditor';
@@ -33,6 +35,9 @@ interface DispatchInvoiceModalProps {
   isSubmitting: boolean;
   onClose: () => void;
   onConfirmDispatch: (payload: DispatchEmailPayload) => void;
+  onGeneratePortalOnly: () => void;
+  dispatchError?: string | null;
+  onClearDispatchError?: () => void;
   invoiceNumber: string;
   issueDate: string;
   dueDate: string;
@@ -58,6 +63,9 @@ export function DispatchInvoiceModal({
   isSubmitting,
   onClose,
   onConfirmDispatch,
+  onGeneratePortalOnly,
+  dispatchError,
+  onClearDispatchError,
   invoiceNumber,
   issueDate,
   dueDate,
@@ -279,6 +287,42 @@ export function DispatchInvoiceModal({
             <X className="w-5 h-5" />
           </button>
         </div>
+
+        {/* Server / Provider Delivery Error Banner (Always visible across desktop & mobile) */}
+        {dispatchError && (
+          <div className="px-4 sm:px-6 py-3 bg-status-vermilion/10 border-b border-status-vermilion text-status-vermilion text-xs shrink-0 flex items-start justify-between gap-3">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <div className="space-y-1 min-w-0">
+                <div className="font-mono font-bold uppercase tracking-wider text-[11px]">
+                  Email Delivery Failed — Invoice Not Dispatched
+                </div>
+                <p className="font-mono text-[11px] break-words text-ink-primary">
+                  {dispatchError}
+                </p>
+                <div className="font-sans text-[11px] text-ink-secondary flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>Your invoice status was not changed and no PIN was generated.</span>
+                  <Link
+                    href="/settings"
+                    className="font-mono font-bold underline text-status-vermilion hover:opacity-80"
+                  >
+                    Open Email Settings &rarr;
+                  </Link>
+                </div>
+              </div>
+            </div>
+            {onClearDispatchError && (
+              <button
+                type="button"
+                onClick={onClearDispatchError}
+                title="Dismiss error"
+                className="p-1 hover:bg-status-vermilion/10 rounded-[1px] shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Mobile / Tablet Pane Switcher (< 1024px) */}
         <div className="lg:hidden grid grid-cols-3 gap-1 p-2 bg-paper-dark border-b border-bone shrink-0 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider">
@@ -1099,7 +1143,7 @@ export function DispatchInvoiceModal({
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
@@ -1107,6 +1151,16 @@ export function DispatchInvoiceModal({
               className="px-4 py-2 text-xs font-mono uppercase tracking-wider text-ink-secondary hover:text-ink-primary border border-bone rounded-[2px] transition-colors"
             >
               Cancel &amp; Edit Invoice
+            </button>
+            <button
+              type="button"
+              onClick={onGeneratePortalOnly}
+              disabled={isSubmitting}
+              title="Generate encrypted portal link & 6-digit PIN without sending an email"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider text-ink-primary bg-paper hover:bg-paper-dark border border-ink-primary/40 font-semibold rounded-[2px] transition-all disabled:opacity-50"
+            >
+              <KeyRound className="w-3.5 h-3.5 shrink-0" />
+              <span>Generate Link &amp; PIN Only</span>
             </button>
             <button
               type="submit"

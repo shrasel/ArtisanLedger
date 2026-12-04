@@ -55,6 +55,17 @@ export async function POST(req: NextRequest) {
         remittanceStubLabel: body.remittanceStubLabel ?? null,
         resendApiKey: body.resendApiKey !== undefined ? body.resendApiKey || null : session.organization.resendApiKey,
         emailDeliveryProvider: body.emailDeliveryProvider || 'RESEND',
+        smtpHost: body.smtpHost !== undefined ? body.smtpHost || null : session.organization.smtpHost,
+        smtpPort:
+          body.smtpPort !== undefined
+            ? parseInt(body.smtpPort, 10) || 587
+            : session.organization.smtpPort ?? 587,
+        smtpSecure:
+          body.smtpSecure !== undefined
+            ? body.smtpSecure === true || body.smtpSecure === 1 || body.smtpSecure === '1'
+              ? 1
+              : 0
+            : session.organization.smtpSecure ?? 0,
         smtpUser: body.smtpUser !== undefined ? body.smtpUser || null : session.organization.smtpUser,
         smtpPass: body.smtpPass !== undefined ? body.smtpPass || null : session.organization.smtpPass,
         emailFrom:

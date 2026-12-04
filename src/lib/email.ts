@@ -32,7 +32,10 @@ export interface SendInvoiceEmailOptions {
   customMessage?: string;
   resendApiKeyOverride?: string | null;
   emailFromOverride?: string | null;
-  deliveryProvider?: 'RESEND' | 'GMAIL_SMTP';
+  deliveryProvider?: 'RESEND' | 'GMAIL_SMTP' | 'CUSTOM_SMTP';
+  smtpHost?: string | null;
+  smtpPort?: number | null;
+  smtpSecure?: boolean | number | null;
   smtpUser?: string | null;
   smtpPass?: string | null;
 }
@@ -497,12 +500,85 @@ export async function sendInvoiceEmail(options: SendInvoiceEmailOptions) {
 
   const activeDeliveryProvider =
     options.deliveryProvider ||
-    (options.smtpUser && options.smtpPass ? 'GMAIL_SMTP' : 'RESEND');
+    (options.smtpHost && options.smtpUser && options.smtpPass
+      ? 'CUSTOM_SMTP'
+      : options.smtpUser && options.smtpPass
+      ? 'GMAIL_SMTP'
+      : 'RESEND');
+  const activeSmtpHost = options.smtpHost?.trim() || process.env.SMTP_HOST;
+  const activeSmtpPort = Number(options.smtpPort || process.env.SMTP_PORT || 587);
+  const activeSmtpSecure =
+    options.smtpSecure !== undefined && options.smtpSecure !== null
+      ? Boolean(options.smtpSecure)
+      : process.env.SMTP_SECURE === 'true' || activeSmtpPort === 465;
   const activeSmtpUser = options.smtpUser?.trim() || process.env.SMTP_USER;
   const activeSmtpPass = options.smtpPass?.trim() || process.env.SMTP_PASS;
 
+  const pdfAttachments = pdfBuffer
+    ? [
+        {
+          filename: `Invoice-${invoiceNumber}.pdf`,
+          content: pdfBuffer,
+        },
+      ]
+    : undefined;
+
   // -------------------------------------------------------------
-  // PROVIDER 1: GMAIL SMTP (Supports unlimited To, CC, BCC)
+  // PROVIDER 1: CUSTOM SMTP (Office / Microsoft 365 / Zoho / cPanel)
+  // -------------------------------------------------------------
+  if (activeDeliveryProvider === 'CUSTOM_SMTP' && activeSmtpHost && activeSmtpUser && activeSmtpPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: activeSmtpHost,
+        port: activeSmtpPort,
+        secure: activeSmtpSecure,
+        auth: {
+          user: activeSmtpUser,
+          pass: activeSmtpPass,
+        },
+      });
+
+      const fromAddress = activeSmtpUser.includes('@')
+        ? `"${extractedName || fromName || 'Artisan Ledger'}" <${activeSmtpUser}>`
+        : senderFrom;
+
+      const info = await transporter.sendMail({
+        from: fromAddress,
+        to: toList,
+        ...(ccList.length > 0 ? { cc: ccList } : {}),
+        ...(bccList.length > 0 ? { bcc: bccList } : {}),
+        ...(replyToEmail ? { replyTo: replyToEmail } : {}),
+        subject: subjectLine,
+        html: htmlContent,
+        ...(pdfAttachments ? { attachments: pdfAttachments } : {}),
+      });
+
+      console.log(
+        `[Email Dispatch via Custom SMTP (${activeSmtpHost}:${activeSmtpPort})] Message sent: ${info.messageId} to [${toList.join(', ')}]` +
+          (ccList.length > 0 ? ` cc: [${ccList.join(', ')}]` : '') +
+          (bccList.length > 0 ? ` bcc: [${bccList.join(', ')}]` : '')
+      );
+
+      return {
+        success: true,
+        data: { id: info.messageId },
+        provider: 'CUSTOM_SMTP',
+        simulated: false,
+      };
+    } catch (smtpErr: unknown) {
+      const errMsg = smtpErr instanceof Error ? smtpErr.message : String(smtpErr);
+      console.error(`Failed to dispatch invoice via Custom SMTP (${activeSmtpHost}):`, smtpErr);
+      return {
+        success: false,
+        error: errMsg,
+        provider: 'CUSTOM_SMTP',
+        simulated: false,
+      };
+    }
+  }
+
+  // -------------------------------------------------------------
+  // PROVIDER 2: GMAIL SMTP (Supports unlimited To, CC, BCC)
   // -------------------------------------------------------------
   if (activeDeliveryProvider === 'GMAIL_SMTP' && activeSmtpUser && activeSmtpPass) {
     try {
@@ -522,14 +598,7 @@ export async function sendInvoiceEmail(options: SendInvoiceEmailOptions) {
         ...(replyToEmail ? { replyTo: replyToEmail } : {}),
         subject: subjectLine,
         html: htmlContent,
-        ...(pdfBuffer
-          ? [
-              {
-                filename: `Invoice-${invoiceNumber}.pdf`,
-                content: pdfBuffer,
-              },
-            ]
-          : []),
+        ...(pdfAttachments ? { attachments: pdfAttachments } : {}),
       });
 
       console.log(

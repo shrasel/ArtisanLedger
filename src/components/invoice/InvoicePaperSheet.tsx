@@ -63,7 +63,7 @@ export function InvoicePaperSheet({
   const initialIssueDateStr = initialInvoice?.issueDate || getRelativeDateString(0);
 
   // Invoice form state
-  const [invoiceId] = useState<string | undefined>(initialInvoice?.id);
+  const [invoiceId, setInvoiceId] = useState<string | undefined>(initialInvoice?.id);
   const [status, setStatus] = useState<string>(initialInvoice?.status || 'DRAFT');
   const [invoiceNumber, setInvoiceNumber] = useState<string>(
     initialInvoice?.invoiceNumber ||
@@ -169,6 +169,7 @@ export function InvoicePaperSheet({
 
   // Dispatch modal state
   const [showDispatchStudio, setShowDispatchStudio] = useState(false);
+  const [dispatchError, setDispatchError] = useState<string | null>(null);
   const [dispatchInfo, setDispatchInfo] = useState<{
     passcode: string;
     accessToken: string;
@@ -270,40 +271,57 @@ export function InvoicePaperSheet({
     });
   };
 
+  // Persist current invoice state before dispatching (keeping existing status until delivery succeeds)
+  const saveCurrentInvoiceForDispatch = async (): Promise<string> => {
+    const savePayload = {
+      id: invoiceId,
+      clientId: selectedClientId,
+      invoiceNumber,
+      status,
+      issueDate,
+      dueDate,
+      currency,
+      subtotalCents: totals.subtotalCents,
+      discountCents: totals.discountCents,
+      taxRateBasisPoints: totals.taxRateBasisPoints,
+      taxAmountCents: totals.taxAmountCents,
+      totalCents: totals.totalCents,
+      notes,
+      termsConditions: terms,
+      bankAccountId: showBankDetails ? selectedBankAccountId || null : null,
+      showBankDetails,
+      items,
+    };
+
+    const saveRes = await fetch('/api/invoices/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(savePayload),
+    });
+
+    const saveData = await saveRes.json();
+    if (!saveRes.ok) {
+      throw new Error(saveData.error || 'Failed to save invoice before dispatch');
+    }
+
+    const activeId = invoiceId || saveData.invoice?.id;
+    if (!activeId) {
+      throw new Error('Could not resolve invoice ID');
+    }
+    if (!invoiceId) {
+      setInvoiceId(activeId);
+    }
+    return activeId;
+  };
+
   // Confirm & Dispatch Invoice from Pre-Dispatch Studio Modal
   const handleConfirmDispatch = async (emailPayload: DispatchEmailPayload) => {
     setFeedbackMessage(null);
+    setDispatchError(null);
     startTransition(async () => {
       try {
-        // First ensure current state is saved
-        const savePayload = {
-          id: invoiceId,
-          clientId: selectedClientId,
-          invoiceNumber,
-          status: 'SENT',
-          issueDate,
-          dueDate,
-          currency,
-          subtotalCents: totals.subtotalCents,
-          discountCents: totals.discountCents,
-          taxRateBasisPoints: totals.taxRateBasisPoints,
-          taxAmountCents: totals.taxAmountCents,
-          totalCents: totals.totalCents,
-          notes,
-          termsConditions: terms,
-          bankAccountId: showBankDetails ? selectedBankAccountId || null : null,
-          showBankDetails,
-          items,
-        };
-
-        const saveRes = await fetch('/api/invoices/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(savePayload),
-        });
-
-        const saveData = await saveRes.json();
-        const activeId = invoiceId || saveData.invoice?.id;
+        const hadExistingId = Boolean(invoiceId);
+        const activeId = await saveCurrentInvoiceForDispatch();
 
         // Trigger dispatch with customized recipients, subject, and message
         const dispatchRes = await fetch(`/api/invoices/${activeId}/dispatch`, {
@@ -313,11 +331,23 @@ export function InvoicePaperSheet({
         });
         const dispatchData = await dispatchRes.json();
 
-        if (!dispatchRes.ok) {
-          throw new Error(dispatchData.error || 'Failed to dispatch invoice');
+        if (!dispatchRes.ok || !dispatchData.success) {
+          setDispatchError(
+            dispatchData.error ||
+              'Email delivery failed. Your invoice status was unchanged and no PIN was generated.'
+          );
+          return;
         }
 
+        const providerLabel =
+          dispatchData.provider === 'CUSTOM_SMTP'
+            ? 'Custom SMTP'
+            : dispatchData.provider === 'GMAIL_SMTP'
+            ? 'Gmail SMTP'
+            : 'Resend';
+
         setShowDispatchStudio(false);
+        setDispatchError(null);
         setStatus('SENT');
         setDispatchInfo({
           passcode: dispatchData.passcode,
@@ -328,21 +358,62 @@ export function InvoicePaperSheet({
             cc: emailPayload.cc,
             bcc: emailPayload.bcc,
           },
-          emailStatus: dispatchData.emailError
-            ? `Email Provider Notice: ${dispatchData.emailError} (Use Portal Link & PIN below)`
-            : dispatchData.simulated
-            ? 'Simulated Dispatch (Add Resend API Key in Settings for live Gmail inbox delivery, or use PIN below)'
-            : 'Live Email Dispatched via Resend with tokenized link & PIN',
+          emailStatus: dispatchData.simulated
+            ? 'Simulated Dispatch (No live email provider configured in Settings — share the Portal Link & PIN below)'
+            : `Live Email Dispatched via ${providerLabel} with tokenized link & PIN`,
         });
 
-        if (!invoiceId && activeId) {
+        if (!hadExistingId && activeId) {
           router.push(`/invoices/${activeId}`);
         } else {
           router.refresh();
         }
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : 'Error dispatching invoice';
-        setFeedbackMessage({ type: 'error', text: message });
+        setDispatchError(message);
+      }
+    });
+  };
+
+  // Generate Portal Link & 6-Digit PIN manually without sending any email
+  const handleGeneratePortalOnly = async () => {
+    setFeedbackMessage(null);
+    setDispatchError(null);
+    startTransition(async () => {
+      try {
+        const hadExistingId = Boolean(invoiceId);
+        const activeId = await saveCurrentInvoiceForDispatch();
+
+        const dispatchRes = await fetch(`/api/invoices/${activeId}/dispatch`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ portalOnly: true }),
+        });
+        const dispatchData = await dispatchRes.json();
+
+        if (!dispatchRes.ok || !dispatchData.success) {
+          setDispatchError(dispatchData.error || 'Failed to generate portal link & PIN');
+          return;
+        }
+
+        setShowDispatchStudio(false);
+        setDispatchError(null);
+        setStatus('SENT');
+        setDispatchInfo({
+          passcode: dispatchData.passcode,
+          accessToken: dispatchData.accessToken,
+          viewUrl: dispatchData.viewUrl,
+          emailStatus: 'Portal Link & 6-Digit PIN Generated (No Email Sent — Share Manually)',
+        });
+
+        if (!hadExistingId && activeId) {
+          router.push(`/invoices/${activeId}`);
+        } else {
+          router.refresh();
+        }
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Error generating portal link & PIN';
+        setDispatchError(message);
       }
     });
   };
@@ -497,7 +568,10 @@ export function InvoicePaperSheet({
 
             <button
               type="button"
-              onClick={() => setShowDispatchStudio(true)}
+              onClick={() => {
+                setDispatchError(null);
+                setShowDispatchStudio(true);
+              }}
               disabled={isPending}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-1.5 text-xs font-mono uppercase tracking-wider text-obsidian bg-bone hover:bg-paper font-semibold rounded-[2px] transition-colors shadow-md"
             >
@@ -1257,8 +1331,14 @@ export function InvoicePaperSheet({
         key={`${selectedClientId}-${invoiceNumber}-${totals.totalCents}-${dueDate}-${showDispatchStudio}`}
         isOpen={showDispatchStudio}
         isSubmitting={isPending}
-        onClose={() => setShowDispatchStudio(false)}
+        onClose={() => {
+          setShowDispatchStudio(false);
+          setDispatchError(null);
+        }}
         onConfirmDispatch={handleConfirmDispatch}
+        onGeneratePortalOnly={handleGeneratePortalOnly}
+        dispatchError={dispatchError}
+        onClearDispatchError={() => setDispatchError(null)}
         invoiceNumber={invoiceNumber}
         issueDate={issueDate}
         dueDate={dueDate}

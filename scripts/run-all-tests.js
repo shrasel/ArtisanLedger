@@ -206,6 +206,29 @@ assert.ok(
   dispatchModalSource.includes('shahjahan.rasell@gmail.com'),
   'DispatchInvoiceModal must support one-click test email routing to shahjahan.rasell@gmail.com'
 );
+assert.ok(
+  dispatchModalSource.includes('onGeneratePortalOnly') &&
+    dispatchModalSource.includes('dispatchError'),
+  'DispatchInvoiceModal must expose onGeneratePortalOnly and dispatchError alert'
+);
+
+const dispatchRouteSource = fs.readFileSync(
+  path.join(rootDir, 'src', 'app', 'api', 'invoices', '[id]', 'dispatch', 'route.ts'),
+  'utf8'
+);
+assert.ok(
+  dispatchRouteSource.includes('customBody.portalOnly') &&
+    dispatchRouteSource.includes('!emailRes.success') &&
+    dispatchRouteSource.includes('status: 502'),
+  'dispatch route must support portalOnly and abort with HTTP 502 on email delivery failure'
+);
+const branchBMarker = dispatchRouteSource.indexOf('Branch B');
+const emailCallIdx = dispatchRouteSource.indexOf('sendInvoiceEmail(', branchBMarker);
+const dbCommitIdx = dispatchRouteSource.indexOf("status: 'SENT'", emailCallIdx);
+assert.ok(
+  branchBMarker > -1 && emailCallIdx > branchBMarker && dbCommitIdx > emailCallIdx,
+  'dispatch route Branch B must call sendInvoiceEmail before committing SENT status to DB'
+);
 
 const pinChallengeSource = fs.readFileSync(
   path.join(rootDir, 'src', 'components', 'invoice', 'PinChallenge.tsx'),

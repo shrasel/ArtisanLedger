@@ -175,6 +175,15 @@ try {
     sqlite.exec('ALTER TABLE organizations ADD COLUMN smtp_pass TEXT;');
   } catch {}
   try {
+    sqlite.exec('ALTER TABLE organizations ADD COLUMN smtp_host TEXT;');
+  } catch {}
+  try {
+    sqlite.exec('ALTER TABLE organizations ADD COLUMN smtp_port INTEGER DEFAULT 587;');
+  } catch {}
+  try {
+    sqlite.exec('ALTER TABLE organizations ADD COLUMN smtp_secure INTEGER DEFAULT 0;');
+  } catch {}
+  try {
     sqlite.exec(
       "ALTER TABLE organizations ADD COLUMN remittance_stub_label TEXT DEFAULT 'TEAR-OFF REMITTANCE ADVICE / WIRE INSTRUCTIONS';"
     );
