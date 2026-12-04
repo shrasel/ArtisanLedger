@@ -51,6 +51,8 @@ export const organizations = sqliteTable('organizations', {
   smtpHost: text('smtp_host'),
   smtpPort: integer('smtp_port').default(587),
   smtpSecure: integer('smtp_secure').default(0), // 1 = SSL/TLS (465), 0 = STARTTLS (587)
+  customSmtpUser: text('custom_smtp_user'),
+  customSmtpPass: text('custom_smtp_pass'),
   smtpUser: text('smtp_user'),
   smtpPass: text('smtp_pass'),
   emailFrom: text('email_from').default("Artisan Ledger <onboarding@resend.dev>"),

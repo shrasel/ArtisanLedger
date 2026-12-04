@@ -80,10 +80,11 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="flex items-center gap-2.5 text-xs font-mono text-bone-dark hover:text-paper transition-colors group"
+            aria-expanded={isOpen}
+            className="flex items-center gap-2.5 text-xs font-mono text-bone-dark hover:text-paper transition-colors group text-left"
           >
-            <span className="flex items-center justify-center w-5 h-5 rounded-sm bg-status-brass/10 border border-status-brass/30 text-status-brass">
-              <Sparkles className="w-3 h-3" />
+            <span className="flex items-center justify-center w-6 h-6 rounded-sm bg-status-brass/10 border border-status-brass/30 text-status-brass shrink-0">
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
             </span>
             <span className="font-semibold tracking-wider uppercase text-status-brass">
               Intent-to-Invoice Copilot
@@ -96,9 +97,10 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="flex items-center gap-1 px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-ghost bg-obsidian border border-obsidian-border rounded-[1px]"
+            aria-label="Open Intent-to-Invoice Copilot (Command+K)"
+            className="min-h-[30px] flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-ghost bg-obsidian border border-obsidian-border rounded-[1px]"
           >
-            <Command className="w-3 h-3" />
+            <Command className="w-3 h-3" aria-hidden="true" />
             <span>K</span>
           </button>
         </div>
@@ -107,15 +109,18 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
         <div className="bg-obsidian-light border border-status-brass/40 shadow-xl rounded-[2px] p-4 text-paper animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-obsidian-border">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-status-brass" />
-              <span className="font-serif text-sm font-bold tracking-wide text-paper">
+              <Sparkles className="w-4 h-4 text-status-brass" aria-hidden="true" />
+              <label
+                htmlFor="copilot-prompt-input"
+                className="font-serif text-sm font-bold tracking-wide text-paper"
+              >
                 Artisan Ledger &bull; Intent-to-Invoice Copilot
-              </span>
+              </label>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="text-xs font-mono text-ink-ghost hover:text-paper uppercase tracking-wider"
+              className="px-2 py-1 text-xs font-mono text-ink-ghost hover:text-paper uppercase tracking-wider"
             >
               [Esc] Close
             </button>
@@ -124,7 +129,7 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="relative">
               <textarea
-                autoFocus
+                id="copilot-prompt-input"
                 rows={2}
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
@@ -147,7 +152,8 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
                     key={idx}
                     type="button"
                     onClick={() => setPrompt(s)}
-                    className="px-2 py-0.5 bg-obsidian border border-obsidian-border hover:border-bone/40 rounded-[1px] text-bone-dark truncate max-w-[220px]"
+                    aria-label={`Insert sample prompt ${idx + 1}: ${s}`}
+                    className="px-2.5 py-1 bg-obsidian border border-obsidian-border hover:border-bone/40 rounded-[1px] text-bone-dark truncate max-w-[220px]"
                     title={s}
                   >
                     #{idx + 1}
@@ -158,7 +164,7 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
               <button
                 type="submit"
                 disabled={loading || !prompt.trim()}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-obsidian bg-status-brass hover:bg-[#e0be49] disabled:opacity-50 rounded-[1px] font-bold transition-all shadow-md"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono uppercase tracking-widest text-obsidian bg-status-brass hover:bg-[#e0be49] disabled:opacity-50 rounded-[1px] font-bold transition-colors shadow-md"
               >
                 {loading ? (
                   <>

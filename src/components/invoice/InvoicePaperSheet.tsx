@@ -511,9 +511,10 @@ export function InvoicePaperSheet({
                   onClick={() => setShowDeleteConfirm(true)}
                   disabled={isPending}
                   title="Delete Invoice"
-                  className="inline-flex items-center justify-center p-1.5 text-status-vermilion border border-status-vermilion/40 rounded-[2px]"
+                  aria-label="Delete Invoice"
+                  className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center p-1.5 text-status-vermilion border border-status-vermilion/40 rounded-[2px]"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -608,6 +609,8 @@ export function InvoicePaperSheet({
       {/* Feedback Alert */}
       {feedbackMessage && (
         <div
+          role={feedbackMessage.type === 'error' ? 'alert' : 'status'}
+          aria-live="polite"
           className={`w-full max-w-[850px] 2xl:max-w-[960px] mb-4 p-3 rounded-[2px] text-xs font-mono flex items-center justify-between border ${
             feedbackMessage.type === 'success'
               ? 'bg-[#2B4C3F]/10 border-status-hunter text-status-hunter'
@@ -616,8 +619,9 @@ export function InvoicePaperSheet({
         >
           <span>{feedbackMessage.text}</span>
           <button
+            type="button"
             onClick={() => setFeedbackMessage(null)}
-            className="text-xs underline hover:opacity-80"
+            className="px-2 py-1 text-xs underline hover:opacity-80"
           >
             Dismiss
           </button>
@@ -626,7 +630,7 @@ export function InvoicePaperSheet({
 
       {/* THE ARCHIVAL COTTON PAPER CANVAS */}
       <div
-        className="w-full max-w-[850px] 2xl:max-w-[960px] bg-paper text-ink-primary shadow-sheet border border-bone rounded-[2px] p-4 sm:p-8 md:p-14 2xl:p-16 relative overflow-hidden transition-all duration-300"
+        className="w-full max-w-[850px] 2xl:max-w-[960px] bg-paper text-ink-primary shadow-sheet border border-bone rounded-[2px] p-4 sm:p-8 md:p-14 2xl:p-16 relative overflow-hidden transition-shadow duration-300"
         style={{
           backgroundImage:
             'radial-gradient(#18191B 0.35px, transparent 0.35px), radial-gradient(#18191B 0.35px, #FAF8F5 0.35px)',
@@ -774,6 +778,7 @@ export function InvoicePaperSheet({
               <div className="space-y-3">
                 <div className="relative">
                   <select
+                    aria-label="Select billed client"
                     value={selectedClientId}
                     onChange={(e) => {
                       const nextId = e.target.value;
@@ -826,7 +831,10 @@ export function InvoicePaperSheet({
           } gap-4 p-4 mb-8 bg-paper-dark/70 border border-bone rounded-[1px]`}
         >
           <div>
-            <label className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block">
+            <label
+              htmlFor="sheet-invoice-number"
+              className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block"
+            >
               Invoice No.
             </label>
             {readOnly ? (
@@ -835,6 +843,7 @@ export function InvoicePaperSheet({
               </div>
             ) : (
               <input
+                id="sheet-invoice-number"
                 type="text"
                 maxLength={80}
                 value={invoiceNumber}
@@ -845,7 +854,10 @@ export function InvoicePaperSheet({
           </div>
 
           <div>
-            <label className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block">
+            <label
+              htmlFor="sheet-issue-date"
+              className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block"
+            >
               Issue Date
             </label>
             {readOnly ? (
@@ -854,6 +866,7 @@ export function InvoicePaperSheet({
               </div>
             ) : (
               <input
+                id="sheet-issue-date"
                 type="date"
                 value={issueDate}
                 onChange={(e) => handleIssueDateChange(e.target.value)}
@@ -864,7 +877,10 @@ export function InvoicePaperSheet({
 
           <div>
             <div className="flex items-center justify-between gap-1">
-              <label className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block">
+              <label
+                htmlFor="sheet-due-date"
+                className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block"
+              >
                 Due Date
               </label>
               {!readOnly && (
@@ -880,21 +896,24 @@ export function InvoicePaperSheet({
             ) : (
               <div>
                 <input
+                  id="sheet-due-date"
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
                   className="w-full bg-transparent font-mono text-xs text-ink-primary border-b border-transparent hover:border-bone focus:border-ink-primary focus:outline-none px-0 py-0.5 mt-0.5"
                 />
-                <div className="flex flex-wrap items-center gap-1 mt-1">
+                <div className="flex flex-wrap items-center gap-1 mt-1.5">
                   {[5, 10, 15, 30, 60].map((d) => (
                     <button
                       key={d}
                       type="button"
+                      aria-label={`Set due date to Net ${d} days`}
+                      aria-pressed={activeTermsDays === d}
                       onClick={() => {
                         setActiveTermsDays(d);
                         setDueDate(addDaysToDateString(issueDate, d));
                       }}
-                      className={`px-1.5 py-0.2 text-[9px] font-mono rounded-[1px] border transition-colors ${
+                      className={`min-h-[24px] px-2 py-0.5 text-[10px] font-mono rounded-[1px] border transition-colors ${
                         activeTermsDays === d
                           ? 'bg-ink-primary text-paper border-ink-primary font-bold'
                           : 'bg-paper-dark/60 text-ink-secondary border-bone hover:border-ink-primary'
@@ -910,10 +929,14 @@ export function InvoicePaperSheet({
 
           {!readOnly && (
             <div>
-              <label className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block">
+              <label
+                htmlFor="sheet-currency"
+                className="text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary block"
+              >
                 Ledger Currency
               </label>
               <select
+                id="sheet-currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
                 className="w-full bg-transparent font-mono text-sm font-bold text-ink-primary border-b border-transparent hover:border-bone focus:border-ink-primary focus:outline-none px-0 py-0.5 mt-0.5 cursor-pointer"
@@ -1242,9 +1265,14 @@ export function InvoicePaperSheet({
 
       {/* QUICK ADD CLIENT MODAL / DRAWER */}
       {showAddClient && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md bg-paper border border-bone shadow-sheet p-6 rounded-[2px]">
-            <h3 className="font-serif text-xl font-bold text-ink-primary mb-1">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4 overscroll-contain"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="quick-add-client-title"
+        >
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-paper border border-bone shadow-sheet p-6 rounded-[2px]">
+            <h3 id="quick-add-client-title" className="font-serif text-xl font-bold text-ink-primary mb-1">
               Add New Client
             </h3>
             <p className="text-xs font-sans text-ink-secondary mb-4">
@@ -1353,13 +1381,18 @@ export function InvoicePaperSheet({
 
       {/* DISPATCH CONFIRMATION / PIN DETAILS DRAWER */}
       {dispatchInfo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/85 backdrop-blur-sm p-4">
-          <div className="w-full max-w-lg bg-paper border border-bone shadow-sheet p-8 rounded-[2px] text-ink-primary">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/85 backdrop-blur-sm p-4 overscroll-contain"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dispatch-confirm-title"
+        >
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto bg-paper border border-bone shadow-sheet p-6 sm:p-8 rounded-[2px] text-ink-primary">
             <div className="text-center pb-4 border-b border-bone">
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-status-hunter font-bold">
                 &bull; INVOICE DISPATCHED &bull;
               </span>
-              <h3 className="font-serif text-2xl font-bold mt-1 text-ink-primary">
+              <h3 id="dispatch-confirm-title" className="font-serif text-2xl font-bold mt-1 text-ink-primary">
                 Secure Delivery Portal Generated
               </h3>
               <p className="text-xs font-sans text-ink-secondary mt-1">
@@ -1409,11 +1442,15 @@ export function InvoicePaperSheet({
             </div>
 
             <div className="space-y-3 mb-6">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-ink-secondary block">
+              <label
+                htmlFor="portal-url-readonly"
+                className="text-[10px] font-mono uppercase tracking-wider text-ink-secondary block"
+              >
                 Secure Portal Link:
               </label>
               <div className="flex items-center gap-2">
                 <input
+                  id="portal-url-readonly"
                   type="text"
                   readOnly
                   value={dispatchInfo.viewUrl}
@@ -1421,13 +1458,14 @@ export function InvoicePaperSheet({
                 />
                 <button
                   type="button"
+                  aria-label="Copy portal URL to clipboard"
                   onClick={() => {
                     navigator.clipboard.writeText(dispatchInfo.viewUrl);
-                    alert('Portal URL copied to clipboard!');
+                    setFeedbackMessage({ type: 'success', text: 'Portal URL copied to clipboard.' });
                   }}
-                  className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-ink-primary text-paper rounded-[1px] hover:bg-black transition-colors"
+                  className="min-w-[36px] min-h-[34px] inline-flex items-center justify-center px-3 py-1.5 text-xs font-mono uppercase tracking-wider bg-ink-primary text-paper rounded-[1px] hover:bg-black transition-colors"
                 >
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -1458,16 +1496,17 @@ export function InvoicePaperSheet({
       {/* DELETE INVOICE CONFIRMATION MODAL */}
       {showDeleteConfirm && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="sheet-delete-confirm-title"
         >
-          <div className="w-full max-w-md bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] p-6 relative">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] p-6 relative">
             <div className="border-b border-bone pb-3 mb-4">
               <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-status-vermilion block">
                 ARCHIVAL EXPUNGEMENT
               </span>
-              <h3 className="font-serif text-xl font-bold text-ink-primary">
+              <h3 id="sheet-delete-confirm-title" className="font-serif text-xl font-bold text-ink-primary">
                 Delete Invoice {invoiceNumber}?
               </h3>
             </div>

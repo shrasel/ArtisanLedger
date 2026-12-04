@@ -184,6 +184,25 @@ try {
     sqlite.exec('ALTER TABLE organizations ADD COLUMN smtp_secure INTEGER DEFAULT 0;');
   } catch {}
   try {
+    sqlite.exec('ALTER TABLE organizations ADD COLUMN custom_smtp_user TEXT;');
+  } catch {}
+  try {
+    sqlite.exec('ALTER TABLE organizations ADD COLUMN custom_smtp_pass TEXT;');
+  } catch {}
+  try {
+    sqlite.exec(
+      `UPDATE organizations
+       SET custom_smtp_user = smtp_user,
+           custom_smtp_pass = smtp_pass
+       WHERE email_delivery_provider = 'CUSTOM_SMTP'
+         AND (custom_smtp_user IS NULL OR custom_smtp_user = '')
+         AND smtp_user IS NOT NULL
+         AND smtp_user != ''
+         AND LOWER(smtp_user) NOT LIKE '%@gmail.com'
+         AND LOWER(smtp_user) NOT LIKE '%@googlemail.com';`
+    );
+  } catch {}
+  try {
     sqlite.exec(
       "ALTER TABLE organizations ADD COLUMN remittance_stub_label TEXT DEFAULT 'TEAR-OFF REMITTANCE ADVICE / WIRE INSTRUCTIONS';"
     );

@@ -68,6 +68,8 @@ export function SettingsForm({
     smtpHost: organization.smtpHost || '',
     smtpPort: organization.smtpPort || 587,
     smtpSecure: organization.smtpSecure === 1 ? 1 : 0,
+    customSmtpUser: organization.customSmtpUser || '',
+    customSmtpPass: organization.customSmtpPass || '',
     smtpUser:
       organization.smtpUser ||
       organization.testRecipientEmail ||
@@ -122,14 +124,21 @@ export function SettingsForm({
     <form onSubmit={handleSubmit} className="w-full space-y-6">
       {/* Notifications */}
       {success && (
-        <div className="p-3 bg-status-hunter/10 border border-status-hunter text-status-hunter text-xs font-mono rounded-[1px] flex items-center gap-2">
-          <Check className="w-4 h-4" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="p-3 bg-status-hunter/10 border border-status-hunter text-status-hunter text-xs font-mono rounded-[1px] flex items-center gap-2"
+        >
+          <Check className="w-4 h-4" aria-hidden="true" />
           <span>Organization settings and wire instructions successfully updated.</span>
         </div>
       )}
 
       {error && (
-        <div className="p-3 bg-status-vermilion/10 border border-status-vermilion text-status-vermilion text-xs font-mono rounded-[1px]">
+        <div
+          role="alert"
+          className="p-3 bg-status-vermilion/10 border border-status-vermilion text-status-vermilion text-xs font-mono rounded-[1px]"
+        >
           {error}
         </div>
       )}
@@ -213,29 +222,35 @@ export function SettingsForm({
               </div>
 
               {/* Entity Classification Selector */}
-              <div className="inline-flex bg-obsidian border border-obsidian-border rounded-[2px] p-0.5 self-start sm:self-auto shrink-0">
+              <div
+                role="group"
+                aria-label="Entity classification"
+                className="inline-flex bg-obsidian border border-obsidian-border rounded-[2px] p-0.5 self-start sm:self-auto shrink-0"
+              >
                 <button
                   type="button"
+                  aria-pressed={formData.entityType === 'INDIVIDUAL'}
                   onClick={() => handleChange('entityType', 'INDIVIDUAL')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                     formData.entityType === 'INDIVIDUAL'
                       ? 'bg-bone text-obsidian font-bold shadow-xs'
                       : 'text-ink-ghost hover:text-paper'
                   }`}
                 >
-                  <User className="w-3 h-3" />
+                  <User className="w-3 h-3" aria-hidden="true" />
                   <span>Individual</span>
                 </button>
                 <button
                   type="button"
+                  aria-pressed={formData.entityType === 'FIRM'}
                   onClick={() => handleChange('entityType', 'FIRM')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                     formData.entityType === 'FIRM'
                       ? 'bg-bone text-obsidian font-bold shadow-xs'
                       : 'text-ink-ghost hover:text-paper'
                   }`}
                 >
-                  <Building2 className="w-3 h-3" />
+                  <Building2 className="w-3 h-3" aria-hidden="true" />
                   <span>Firm / LLC</span>
                 </button>
               </div>
@@ -649,11 +664,16 @@ export function SettingsForm({
             </div>
 
             {/* Provider Toggle: Gmail SMTP vs Custom SMTP vs Resend API */}
-            <div className="inline-flex flex-wrap bg-obsidian border border-obsidian-border rounded-[2px] p-0.5 self-start sm:self-auto shrink-0">
+            <div
+              role="group"
+              aria-label="Email delivery provider"
+              className="inline-flex flex-wrap bg-obsidian border border-obsidian-border rounded-[2px] p-0.5 self-start sm:self-auto shrink-0"
+            >
               <button
                 type="button"
+                aria-pressed={formData.emailDeliveryProvider === 'GMAIL_SMTP'}
                 onClick={() => handleChange('emailDeliveryProvider', 'GMAIL_SMTP')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                   formData.emailDeliveryProvider === 'GMAIL_SMTP'
                     ? 'bg-bone text-obsidian font-bold shadow-xs'
                     : 'text-ink-ghost hover:text-paper'
@@ -663,8 +683,9 @@ export function SettingsForm({
               </button>
               <button
                 type="button"
+                aria-pressed={formData.emailDeliveryProvider === 'CUSTOM_SMTP'}
                 onClick={() => handleChange('emailDeliveryProvider', 'CUSTOM_SMTP')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                   formData.emailDeliveryProvider === 'CUSTOM_SMTP'
                     ? 'bg-bone text-obsidian font-bold shadow-xs'
                     : 'text-ink-ghost hover:text-paper'
@@ -674,8 +695,9 @@ export function SettingsForm({
               </button>
               <button
                 type="button"
+                aria-pressed={formData.emailDeliveryProvider === 'RESEND'}
                 onClick={() => handleChange('emailDeliveryProvider', 'RESEND')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[1px] transition-colors ${
                   formData.emailDeliveryProvider === 'RESEND'
                     ? 'bg-bone text-obsidian font-bold shadow-xs'
                     : 'text-ink-ghost hover:text-paper'
@@ -745,10 +767,14 @@ export function SettingsForm({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="custom-smtp-host"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     SMTP Server Host *
                   </label>
                   <input
+                    id="custom-smtp-host"
                     type="text"
                     required
                     placeholder="e.g. smtp.office365.com or mail.yourdomain.com"
@@ -759,10 +785,14 @@ export function SettingsForm({
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="custom-smtp-port"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     SMTP Port *
                   </label>
                   <input
+                    id="custom-smtp-port"
                     type="number"
                     min={1}
                     max={65535}
@@ -780,10 +810,14 @@ export function SettingsForm({
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="custom-smtp-secure"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     Encryption Mode
                   </label>
                   <select
+                    id="custom-smtp-secure"
                     value={formData.smtpSecure}
                     onChange={(e) => handleChange('smtpSecure', parseInt(e.target.value, 10))}
                     className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
@@ -794,37 +828,51 @@ export function SettingsForm({
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="custom-smtp-user"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     SMTP Username / Office Email *
                   </label>
                   <input
+                    id="custom-smtp-user"
                     type="text"
                     required
+                    autoComplete="username"
                     placeholder="you@yourcompany.com"
-                    value={formData.smtpUser}
-                    onChange={(e) => handleChange('smtpUser', e.target.value)}
+                    value={formData.customSmtpUser}
+                    onChange={(e) => handleChange('customSmtpUser', e.target.value)}
                     className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="custom-smtp-pass"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     SMTP Password / App Password *
                   </label>
                   <input
+                    id="custom-smtp-pass"
                     type="password"
+                    autoComplete="new-password"
                     placeholder="Enter mailbox or app password"
-                    value={formData.smtpPass}
-                    onChange={(e) => handleChange('smtpPass', e.target.value)}
+                    value={formData.customSmtpPass}
+                    onChange={(e) => handleChange('customSmtpPass', e.target.value)}
                     className="w-full bg-obsidian border border-obsidian-border px-3 py-2 text-xs font-mono text-paper rounded-[1px] focus:outline-none focus:border-bone transition-colors"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="custom-smtp-test-email"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     Default Quick-Test Recipient
                   </label>
                   <input
+                    id="custom-smtp-test-email"
                     type="email"
                     placeholder="you@yourcompany.com"
                     value={formData.testRecipientEmail}
@@ -848,12 +896,17 @@ export function SettingsForm({
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="gmail-smtp-user"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     Gmail / Google Account Email *
                   </label>
                   <input
+                    id="gmail-smtp-user"
                     type="email"
                     required
+                    autoComplete="email"
                     placeholder="shahjahan.rasell@gmail.com"
                     value={formData.smtpUser}
                     onChange={(e) => handleChange('smtpUser', e.target.value)}
@@ -865,11 +918,16 @@ export function SettingsForm({
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="gmail-smtp-pass"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     Google App Password (16 characters) *
                   </label>
                   <input
+                    id="gmail-smtp-pass"
                     type="password"
+                    autoComplete="new-password"
                     placeholder="xxxx xxxx xxxx xxxx"
                     value={formData.smtpPass}
                     onChange={(e) => handleChange('smtpPass', e.target.value)}
@@ -889,10 +947,14 @@ export function SettingsForm({
                 </div>
 
                 <div className="md:col-span-2 lg:col-span-1">
-                  <label className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1">
+                  <label
+                    htmlFor="gmail-smtp-test-email"
+                    className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-ghost block mb-1"
+                  >
                     Default Quick-Test Recipient
                   </label>
                   <input
+                    id="gmail-smtp-test-email"
                     type="email"
                     placeholder="shahjahan.rasell@gmail.com"
                     value={formData.testRecipientEmail}
@@ -983,7 +1045,7 @@ export function SettingsForm({
         <button
           type="submit"
           disabled={loading}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-mono uppercase tracking-widest text-obsidian bg-bone hover:bg-paper font-bold rounded-[2px] shadow-md transition-all"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-mono uppercase tracking-widest text-obsidian bg-bone hover:bg-paper font-bold rounded-[2px] shadow-md transition-colors"
         >
           {loading ? (
             <>

@@ -38,9 +38,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['Newsreader', 'Playfair Display', 'Georgia', 'Cambria', 'serif'],
-        mono: ['Geist Mono', 'IBM Plex Mono', 'Courier New', 'monospace'],
-        sans: ['Geist Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['var(--font-newsreader)', 'Newsreader', 'Playfair Display', 'Georgia', 'Cambria', 'serif'],
+        mono: ['var(--font-geist-mono)', 'Geist Mono', 'IBM Plex Mono', 'Courier New', 'monospace'],
+        sans: ['var(--font-geist-sans)', 'Geist Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       boxShadow: {
         paper: '0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(230, 225, 217, 0.25)',

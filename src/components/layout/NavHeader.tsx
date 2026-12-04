@@ -60,13 +60,14 @@ export function NavHeader({ companyName }: NavHeaderProps) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-1.5 rounded-[1px] transition-colors flex items-center gap-1.5 ${
+                    aria-current={item.isActive ? 'page' : undefined}
+                    className={`px-3 py-2 rounded-[1px] transition-colors flex items-center gap-1.5 ${
                       item.isActive
                         ? 'bg-obsidian border border-obsidian-border text-paper font-bold shadow-xs'
                         : 'text-bone-dark hover:text-paper hover:bg-obsidian-border/50'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -83,9 +84,9 @@ export function NavHeader({ companyName }: NavHeaderProps) {
                 type="submit"
                 title="Sign Out"
                 aria-label="Sign Out"
-                className="p-1.5 text-ink-ghost hover:text-status-vermilion transition-colors rounded-[1px]"
+                className="min-w-[36px] min-h-[36px] p-2 inline-flex items-center justify-center text-ink-ghost hover:text-status-vermilion transition-colors rounded-[1px]"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
           </div>
@@ -102,13 +103,14 @@ export function NavHeader({ companyName }: NavHeaderProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`py-2 px-2 rounded-[1px] flex items-center justify-center gap-1.5 transition-colors ${
+                aria-current={item.isActive ? 'page' : undefined}
+                className={`min-h-[38px] py-2 px-2 rounded-[1px] flex items-center justify-center gap-1.5 transition-colors ${
                   item.isActive
                     ? 'bg-bone text-obsidian font-bold shadow-xs'
                     : 'text-bone-dark hover:text-paper active:bg-obsidian-border/40'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );

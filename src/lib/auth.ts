@@ -5,8 +5,14 @@ import { db } from '@/db';
 import { users, organizations, type User, type Organization } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 
+if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
+  console.warn(
+    '[Security Warning] SESSION_SECRET environment variable is not set in production. Set a strong 32+ byte secret immediately.'
+  );
+}
+
 const SESSION_SECRET = new TextEncoder().encode(
-  process.env.SESSION_SECRET || 'the-architects-ledger-super-secret-key-archival-2026'
+  process.env.SESSION_SECRET || 'artisan-ledger-dev-fallback-secret-key-archival-2026'
 );
 const SESSION_COOKIE_NAME = 'arch_session';
 const SESSION_EXPIRY = '7d';
@@ -84,7 +90,7 @@ export async function grantInvoiceViewAccess(accessToken: string) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    path: `/view/${accessToken}`,
+    path: '/',
     maxAge: 60 * 60 * 24, // 24 hours
   });
 }

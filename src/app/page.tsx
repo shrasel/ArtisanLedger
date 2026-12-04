@@ -33,64 +33,66 @@ export default async function HomePage() {
     <div className="min-h-screen bg-obsidian text-paper flex flex-col font-sans selection:bg-status-brass selection:text-obsidian">
       {/* Top Archival Header */}
       <header className="border-b border-obsidian-border bg-obsidian-light/80 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <ArtisanLogo size="sm" />
-            <span className="font-serif text-lg font-bold tracking-tight text-paper">
+            <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-paper truncate">
               Artisan Ledger
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <ThemeToggle />
             <Link
               href="/login"
-              className="text-xs font-mono uppercase tracking-wider text-bone-dark hover:text-paper transition-colors"
+              className="px-2 py-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-bone-dark hover:text-paper transition-colors whitespace-nowrap"
             >
               Sign In
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 text-xs font-mono uppercase tracking-widest text-obsidian bg-bone hover:bg-paper font-bold rounded-[2px] shadow-sm transition-all"
+              className="px-2.5 sm:px-4 py-2 text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest text-obsidian bg-bone hover:bg-paper font-bold rounded-[2px] shadow-sm transition-colors whitespace-nowrap"
             >
-              Originate Ledger &rarr;
+              <span className="sm:hidden">Start &rarr;</span>
+              <span className="hidden sm:inline">Originate Ledger &rarr;</span>
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-obsidian-light border border-obsidian-border rounded-full text-[10px] font-mono uppercase tracking-[0.2em] text-status-brass mb-6">
-          <Scale className="w-3 h-3" />
-          <span>Archival Legal Document & Remittance Engine</span>
-        </div>
+      <main id="main-content" className="flex-1 flex flex-col">
+        {/* Hero Section */}
+        <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-obsidian-light border border-obsidian-border rounded-full text-[10px] font-mono uppercase tracking-[0.2em] text-status-brass mb-6">
+            <Scale className="w-3 h-3" aria-hidden="true" />
+            <span>Archival Legal Document &amp; Remittance Engine</span>
+          </div>
 
-        <h1 className="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-paper leading-[1.1] mb-6">
-          Financial Instruments for the <br />
-          <span className="italic font-normal text-ink-secondary dark:text-bone">Modern Master Practitioner.</span>
-        </h1>
+          <h1 className="font-serif text-3xl sm:text-6xl font-bold tracking-tight text-paper leading-[1.1] mb-6">
+            Financial Instruments for the <br className="hidden sm:inline" />
+            <span className="italic font-normal text-ink-secondary dark:text-bone">Modern Master Practitioner.</span>
+          </h1>
 
-        <p className="font-sans text-sm sm:text-base text-bone-dark max-w-2xl mx-auto leading-relaxed mb-10">
-          Strictly devoid of generic SaaS bloat. Built on warm archival cotton canvas, zero floating-point cent arithmetic, cryptographic tokenized delivery gates, and server-side legal PDF streaming.
-        </p>
+          <p className="font-sans text-sm sm:text-base text-bone-dark max-w-2xl mx-auto leading-relaxed mb-10">
+            Strictly devoid of generic SaaS bloat. Built on warm archival cotton canvas, zero floating-point cent arithmetic, cryptographic tokenized delivery gates, and server-side legal PDF streaming.
+          </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/register"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-bone hover:bg-paper text-obsidian font-mono text-xs uppercase tracking-[0.2em] font-bold rounded-[2px] shadow-sheet transition-all"
-          >
-            <span>Begin Master Account</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-2 px-6 py-3.5 bg-obsidian-light hover:bg-obsidian-border border border-obsidian-border text-paper font-mono text-xs uppercase tracking-[0.2em] rounded-[2px] transition-all"
-          >
-            <span>Access Registry</span>
-          </Link>
-        </div>
-      </section>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-bone hover:bg-paper text-obsidian font-mono text-xs uppercase tracking-[0.2em] font-bold rounded-[2px] shadow-sheet transition-colors"
+            >
+              <span>Begin Master Account</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-obsidian-light hover:bg-obsidian-border border border-obsidian-border text-paper font-mono text-xs uppercase tracking-[0.2em] rounded-[2px] transition-colors"
+            >
+              <span>Access Registry</span>
+            </Link>
+          </div>
+        </section>
 
       {/* Tactile Living Paper Preview */}
       <section className="px-4 pb-20 max-w-4xl mx-auto w-full">
@@ -192,9 +194,9 @@ export default async function HomePage() {
             <div className="w-8 h-8 rounded-sm bg-status-brass/10 border border-status-brass/30 text-status-brass flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
-            <h3 className="font-serif text-lg font-bold text-paper">
+            <h2 className="font-serif text-lg font-bold text-paper">
               The Living Document Canvas
-            </h3>
+            </h2>
             <p className="text-xs font-sans text-bone-dark leading-relaxed">
               No modal-heavy forms. Click and type directly onto warm cotton parchment with auto-calculating line items and reactive financial totals.
             </p>
@@ -202,11 +204,11 @@ export default async function HomePage() {
 
           <div className="p-6 border border-obsidian-border bg-obsidian rounded-[2px] space-y-3">
             <div className="w-8 h-8 rounded-sm bg-status-vermilion/10 border border-status-vermilion/30 text-status-vermilion flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4" />
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             </div>
-            <h3 className="font-serif text-lg font-bold text-paper">
+            <h2 className="font-serif text-lg font-bold text-paper">
               Tokenized PIN Access Gate
-            </h3>
+            </h2>
             <p className="text-xs font-sans text-bone-dark leading-relaxed">
               Each dispatch generates a secure nanoid link and 6-digit numeric PIN. Clients enter the passcode on an editorial envelope gate to unlock the document.
             </p>
@@ -214,17 +216,18 @@ export default async function HomePage() {
 
           <div className="p-6 border border-obsidian-border bg-obsidian rounded-[2px] space-y-3">
             <div className="w-8 h-8 rounded-sm bg-status-hunter/10 border border-status-hunter/30 text-status-hunter flex items-center justify-center">
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
             </div>
-            <h3 className="font-serif text-lg font-bold text-paper">
+            <h2 className="font-serif text-lg font-bold text-paper">
               Intent-to-Invoice Copilot
-            </h3>
+            </h2>
             <p className="text-xs font-sans text-bone-dark leading-relaxed">
-              Press Cmd+K and type plain instructions: "Bill Acme $4,500 for Brand Identity and 12 hrs CAD drafting, Net 15". Instantly parses into structured state.
+              Press Cmd+K and type plain instructions: &ldquo;Bill Acme $4,500 for Brand Identity and 12 hrs CAD drafting, Net 15&rdquo;. Instantly parses into structured state.
             </p>
           </div>
         </div>
       </section>
+      </main>
 
       {/* Bottom Footer */}
       <footer className="mt-auto border-t border-obsidian-border py-8 px-4 text-center text-xs font-mono text-ink-ghost">

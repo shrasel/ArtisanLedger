@@ -339,7 +339,7 @@ export default async function InvoicesListPage({
                 <div className="pt-2.5 border-t border-obsidian-border flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                   <Link
                     href={`/invoices/${invoice.id}`}
-                    className="flex-1 min-w-[110px] text-center py-1.5 px-3 bg-obsidian border border-obsidian-border text-paper font-bold rounded-[1px] whitespace-nowrap"
+                    className="flex-1 min-w-[110px] min-h-[34px] inline-flex items-center justify-center text-center py-1.5 px-3 bg-obsidian border border-obsidian-border text-paper font-bold rounded-[1px] whitespace-nowrap"
                   >
                     Open &amp; Edit
                   </Link>
@@ -349,9 +349,10 @@ export default async function InvoicesListPage({
                     target="_blank"
                     rel="noreferrer"
                     title="Download PDF"
-                    className="inline-flex items-center gap-1 py-1.5 px-2.5 bg-obsidian border border-obsidian-border text-bone-dark hover:text-paper rounded-[1px] shrink-0"
+                    aria-label={`Download PDF for ${invoice.invoiceNumber}`}
+                    className="min-h-[34px] inline-flex items-center gap-1 py-1.5 px-2.5 bg-obsidian border border-obsidian-border text-bone-dark hover:text-paper rounded-[1px] shrink-0"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>PDF</span>
                   </a>
 
@@ -360,9 +361,10 @@ export default async function InvoicesListPage({
                     target="_blank"
                     rel="noreferrer"
                     title="View Client Portal"
-                    className="inline-flex items-center gap-1 py-1.5 px-2.5 bg-obsidian border border-obsidian-border text-bone-dark hover:text-status-brass rounded-[1px] shrink-0"
+                    aria-label={`Open recipient portal for ${invoice.invoiceNumber}`}
+                    className="min-h-[34px] inline-flex items-center gap-1 py-1.5 px-2.5 bg-obsidian border border-obsidian-border text-bone-dark hover:text-status-brass rounded-[1px] shrink-0"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Portal</span>
                   </a>
 
@@ -461,9 +463,10 @@ export default async function InvoicesListPage({
                             target="_blank"
                             rel="noreferrer"
                             title="Download PDF"
-                            className="p-1 text-ink-ghost hover:text-paper transition-colors shrink-0"
+                            aria-label={`Download PDF for ${invoice.invoiceNumber}`}
+                            className="min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center text-ink-ghost hover:text-paper transition-colors shrink-0 rounded-[1px]"
                           >
-                            <Download className="w-3.5 h-3.5" />
+                            <Download className="w-3.5 h-3.5" aria-hidden="true" />
                           </a>
 
                           <a
@@ -471,9 +474,10 @@ export default async function InvoicesListPage({
                             target="_blank"
                             rel="noreferrer"
                             title="View Client Portal"
-                            className="p-1 text-ink-ghost hover:text-status-brass transition-colors shrink-0"
+                            aria-label={`Open recipient portal for ${invoice.invoiceNumber}`}
+                            className="min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center text-ink-ghost hover:text-status-brass transition-colors shrink-0 rounded-[1px]"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                           </a>
 
                           <div className="shrink-0">

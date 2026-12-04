@@ -246,7 +246,10 @@ export function ClientWalletStack({
       </div>
 
       {error && (
-        <div className="p-2.5 bg-status-vermilion/10 border border-status-vermilion text-status-vermilion text-xs font-mono rounded-[1px]">
+        <div
+          role="alert"
+          className="p-2.5 bg-status-vermilion/10 border border-status-vermilion text-status-vermilion text-xs font-mono rounded-[1px]"
+        >
           {error}
         </div>
       )}
@@ -344,27 +347,29 @@ export function ClientWalletStack({
                       type="button"
                       disabled={busyId === activeClient.id}
                       onClick={() => handleSetDefault(activeClient.id)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[2px] font-semibold transition-colors ${WALLET_CARD_PALETTES[0].actionBtn}`}
+                      className={`min-h-[32px] inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[2px] font-semibold transition-colors ${WALLET_CARD_PALETTES[0].actionBtn}`}
                     >
-                      <Check className="w-3 h-3" />
+                      <Check className="w-3 h-3" aria-hidden="true" />
                       <span>Set Default</span>
                     </button>
                   )}
                   <Link
                     href={`/invoices/new?clientId=${activeClient.id}`}
                     title="Originate invoice for client"
-                    className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[2px] transition-colors ${WALLET_CARD_PALETTES[0].iconBtn}`}
+                    aria-label={`New invoice for ${activeClient.companyName || activeClient.name}`}
+                    className={`min-h-[32px] inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[2px] transition-colors ${WALLET_CARD_PALETTES[0].iconBtn}`}
                   >
-                    <FilePlus className="w-3.5 h-3.5" />
+                    <FilePlus className="w-3.5 h-3.5" aria-hidden="true" />
                     <span className="hidden sm:inline">Invoice</span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => openEditForm(activeClient)}
                     title="Edit client"
-                    className={`p-1.5 rounded-[2px] transition-colors ${WALLET_CARD_PALETTES[0].iconBtn}`}
+                    aria-label={`Edit client ${activeClient.companyName || activeClient.name}`}
+                    className={`min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center rounded-[2px] transition-colors ${WALLET_CARD_PALETTES[0].iconBtn}`}
                   >
-                    <Pencil className="w-3.5 h-3.5" />
+                    <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -374,9 +379,10 @@ export function ClientWalletStack({
                       setCascadeInvoiceCount(0);
                     }}
                     title="Delete client"
-                    className={`p-1.5 rounded-[2px] transition-colors ${WALLET_CARD_PALETTES[0].deleteBtn}`}
+                    aria-label={`Delete client ${activeClient.companyName || activeClient.name}`}
+                    className={`min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center rounded-[2px] transition-colors ${WALLET_CARD_PALETTES[0].deleteBtn}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -556,16 +562,17 @@ export function ClientWalletStack({
       {/* DELETE / CASCADE CONFIRMATION MODAL */}
       {deletingClient && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 backdrop-blur-sm p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="delete-client-dialog-title"
         >
-          <div className="w-full max-w-md bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] p-6 relative">
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] p-6 relative">
             <div className="border-b border-bone pb-3 mb-4">
               <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-status-vermilion block">
                 {cascadeInvoiceCount > 0 ? 'CASCADE DELETION WARNING' : 'CLIENT EXPUNGEMENT'}
               </span>
-              <h3 className="font-serif text-xl font-bold text-ink-primary">
+              <h3 id="delete-client-dialog-title" className="font-serif text-xl font-bold text-ink-primary">
                 Remove {deletingClient.companyName || deletingClient.name}?
               </h3>
             </div>

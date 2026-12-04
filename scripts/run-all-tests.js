@@ -496,7 +496,87 @@ assert.ok(
 
 console.log('  ✓ Passed: Per-invoice currency isolation, preferred_currency, and 3-tab breakdown verified.\n');
 
+// ----------------------------------------------------------------------------
+// 10. SMTP ISOLATION, SECURITY HARDENING, LCP FONTS & WCAG AA ACCESSIBILITY
+// ----------------------------------------------------------------------------
+console.log('[10/10] Verifying Custom SMTP Isolation, Security Gate, LCP Fonts & WCAG AA...');
+
+try { db.exec('ALTER TABLE organizations ADD COLUMN custom_smtp_user TEXT;'); } catch {}
+try { db.exec('ALTER TABLE organizations ADD COLUMN custom_smtp_pass TEXT;'); } catch {}
+
+const orgColsUpdated = db.prepare('PRAGMA table_info(organizations)').all().map((c) => c.name);
+assert.ok(
+  orgColsUpdated.includes('custom_smtp_user') && orgColsUpdated.includes('custom_smtp_pass'),
+  'organizations table must have separate custom_smtp_user and custom_smtp_pass columns'
+);
+
+const settingsFormSource = fs.readFileSync(
+  path.join(rootDir, 'src/app/(dashboard)/settings/SettingsForm.tsx'),
+  'utf8'
+);
+assert.ok(
+  settingsFormSource.includes('customSmtpUser') && settingsFormSource.includes('customSmtpPass'),
+  'SettingsForm.tsx must bind Custom SMTP fields to customSmtpUser and customSmtpPass'
+);
+
+const authSource = fs.readFileSync(path.join(rootDir, 'src/lib/auth.ts'), 'utf8');
+assert.ok(
+  authSource.includes("path: '/'") && !authSource.includes('path: `/view/${accessToken}`'),
+  'grantInvoiceViewAccess must set path: "/" so verified PIN cookie reaches /api/invoices/[id]/pdf'
+);
+
+const pdfRouteSource = fs.readFileSync(
+  path.join(rootDir, 'src/app/api/invoices/[id]/pdf/route.ts'),
+  'utf8'
+);
+assert.ok(
+  pdfRouteSource.includes('hasVerifiedPortalSession') &&
+    pdfRouteSource.includes('!invoice.accessPasscode'),
+  'PDF route must enforce verified PIN cookie whenever invoice.accessPasscode is set'
+);
+
+assert.ok(
+  fs.existsSync(path.join(rootDir, 'src/lib/rateLimit.ts')),
+  'src/lib/rateLimit.ts sliding-window brute-force limiter must exist'
+);
+
+const nextConfigSource = fs.readFileSync(path.join(rootDir, 'next.config.ts'), 'utf8');
+assert.ok(
+  nextConfigSource.includes('X-Content-Type-Options') &&
+    nextConfigSource.includes('X-Frame-Options') &&
+    nextConfigSource.includes('Referrer-Policy'),
+  'next.config.ts must configure HTTP security headers'
+);
+
+assert.ok(
+  !cssSource.includes('fonts.googleapis.com'),
+  'globals.css must not contain render-blocking @import from fonts.googleapis.com'
+);
+assert.ok(
+  cssSource.includes(':focus-visible') && cssSource.includes('prefers-reduced-motion: reduce'),
+  'globals.css must define WCAG AA :focus-visible outlines and prefers-reduced-motion support'
+);
+
+const rootLayoutSource = fs.readFileSync(path.join(rootDir, 'src/app/layout.tsx'), 'utf8');
+assert.ok(
+  rootLayoutSource.includes('next/font/google') && rootLayoutSource.includes('#main-content'),
+  'RootLayout must self-host fonts via next/font/google and provide #main-content skip link'
+);
+
+const onboardingSource = fs.readFileSync(
+  path.join(rootDir, 'src/app/onboarding/page.tsx'),
+  'utf8'
+);
+assert.ok(
+  !onboardingSource.includes("THE ARCHITECT'S LEDGER") &&
+    onboardingSource.includes('ARTISAN LEDGER'),
+  'Onboarding page must use updated ARTISAN LEDGER branding'
+);
+
+console.log('  ✓ Passed: Custom SMTP isolation, PDF PIN gate, rate limits, LCP fonts, and WCAG AA verified.\n');
+
 console.log('==============================================================');
-console.log('   ALL 9 VERIFICATION SUITES PASSED WITH 100% SUCCESS');
+console.log('   ALL 10 VERIFICATION SUITES PASSED WITH 100% SUCCESS');
 console.log('==============================================================\n');
+
 

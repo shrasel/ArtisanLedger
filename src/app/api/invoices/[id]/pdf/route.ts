@@ -30,10 +30,11 @@ export async function GET(
     const session = await getSession();
     const isOwner = session?.organization?.id === invoice.orgId;
 
-    // 2. Token portal access (recipient who verified PIN or passed token matching invoice)
-    const hasTokenAccess =
-      (tokenQuery && tokenQuery === invoice.accessToken) ||
-      (await hasInvoiceViewAccess(invoice.accessToken));
+    // 2. Token portal access: require verified PIN cookie whenever invoice has an accessPasscode
+    const hasVerifiedPortalSession = await hasInvoiceViewAccess(invoice.accessToken);
+    const hasOpenTokenAccess =
+      !invoice.accessPasscode && Boolean(tokenQuery && tokenQuery === invoice.accessToken);
+    const hasTokenAccess = hasVerifiedPortalSession || hasOpenTokenAccess;
 
     if (!isOwner && !hasTokenAccess) {
       return new NextResponse('Unauthorized access to invoice PDF', { status: 401 });

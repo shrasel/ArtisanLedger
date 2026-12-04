@@ -195,6 +195,8 @@ export async function POST(
       smtpHost: session.organization.smtpHost,
       smtpPort: session.organization.smtpPort,
       smtpSecure: session.organization.smtpSecure,
+      customSmtpUser: session.organization.customSmtpUser,
+      customSmtpPass: session.organization.customSmtpPass,
       smtpUser: session.organization.smtpUser,
       smtpPass: session.organization.smtpPass,
     });

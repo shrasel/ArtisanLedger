@@ -134,11 +134,12 @@ export function LineItemEditor({
                       <input
                         type="text"
                         maxLength={500}
+                        aria-label={`Line item ${index + 1} description`}
                         value={item.description}
                         placeholder="e.g. Architectural Schematic Drafts (Stage 1)"
                         onChange={(e) => updateItem(index, { description: e.target.value })}
                         onKeyDown={(e) => handleKeyDown(e, index, 'desc')}
-                        className="w-full bg-paper-dark/40 sm:bg-transparent px-2.5 sm:px-2 py-1.5 sm:py-1 text-sm font-serif text-ink-primary placeholder:text-ink-ghost/60 focus:bg-paper-dark/60 focus:outline-none rounded-[1px] border border-bone/60 sm:border-transparent focus:border-bone transition-all"
+                        className="w-full bg-paper-dark/40 sm:bg-transparent px-2.5 sm:px-2 py-1.5 sm:py-1 text-sm font-serif text-ink-primary placeholder:text-ink-ghost/60 focus:bg-paper-dark/60 focus:outline-none rounded-[1px] border border-bone/60 sm:border-transparent focus:border-bone transition-colors"
                       />
                     )}
                   </div>
@@ -149,9 +150,10 @@ export function LineItemEditor({
                       type="button"
                       onClick={() => removeItem(index)}
                       title="Remove item"
-                      className="sm:hidden p-1.5 text-ink-secondary hover:text-status-vermilion border border-bone/60 rounded-[1px] shrink-0"
+                      aria-label={`Remove line item ${index + 1}`}
+                      className="sm:hidden min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center text-ink-secondary hover:text-status-vermilion border border-bone/60 rounded-[1px] shrink-0"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -173,6 +175,7 @@ export function LineItemEditor({
                         min="0"
                         max="9999999"
                         step="1"
+                        aria-label={`Line item ${index + 1} quantity`}
                         value={item.quantity === 0 ? '' : item.quantity}
                         placeholder="1"
                         onChange={(e) => {
@@ -180,7 +183,7 @@ export function LineItemEditor({
                           updateItem(index, { quantity: isNaN(val) ? 0 : Math.min(9999999, val) });
                         }}
                         onKeyDown={(e) => handleKeyDown(e, index, 'qty')}
-                        className="w-full bg-paper-dark/40 sm:bg-transparent px-2 sm:px-1 py-1.5 sm:py-1 text-xs font-mono tabular-nums text-left sm:text-center text-ink-primary placeholder:text-ink-ghost/60 focus:bg-paper-dark/60 focus:outline-none rounded-[1px] border border-bone/60 sm:border-transparent focus:border-bone transition-all"
+                        className="w-full bg-paper-dark/40 sm:bg-transparent px-2 sm:px-1 py-1.5 sm:py-1 text-xs font-mono tabular-nums text-left sm:text-center text-ink-primary placeholder:text-ink-ghost/60 focus:bg-paper-dark/60 focus:outline-none rounded-[1px] border border-bone/60 sm:border-transparent focus:border-bone transition-colors"
                       />
                     )}
                   </div>
@@ -199,6 +202,7 @@ export function LineItemEditor({
                         ref={isLast ? lastPriceInputRef : undefined}
                         type="text"
                         inputMode="decimal"
+                        aria-label={`Line item ${index + 1} unit rate`}
                         value={isRateFocused ? focusedRateText : formattedRate}
                         placeholder="0.00"
                         onFocus={() => {
@@ -224,7 +228,7 @@ export function LineItemEditor({
                           setFocusedRateText('');
                         }}
                         onKeyDown={(e) => handleKeyDown(e, index, 'price')}
-                        className="w-full bg-paper-dark/40 sm:bg-transparent px-2 py-1.5 sm:py-1 text-xs font-mono tabular-nums text-right text-ink-primary placeholder:text-ink-ghost/60 focus:bg-paper-dark/60 focus:outline-none rounded-[1px] border border-bone/60 sm:border-transparent focus:border-bone transition-all"
+                        className="w-full bg-paper-dark/40 sm:bg-transparent px-2 py-1.5 sm:py-1 text-xs font-mono tabular-nums text-right text-ink-primary placeholder:text-ink-ghost/60 focus:bg-paper-dark/60 focus:outline-none rounded-[1px] border border-bone/60 sm:border-transparent focus:border-bone transition-colors"
                       />
                     )}
                   </div>
@@ -243,9 +247,10 @@ export function LineItemEditor({
                         type="button"
                         onClick={() => removeItem(index)}
                         title="Remove item"
-                        className="hidden sm:inline-flex opacity-30 group-hover:opacity-100 hover:text-status-vermilion p-1 transition-opacity text-ink-secondary shrink-0"
+                        aria-label={`Remove line item ${index + 1}`}
+                        className="hidden sm:inline-flex items-center justify-center min-w-[28px] min-h-[28px] opacity-40 group-hover:opacity-100 focus-visible:opacity-100 hover:text-status-vermilion p-1.5 transition-opacity text-ink-secondary shrink-0 rounded-[1px]"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     )}
                   </div>

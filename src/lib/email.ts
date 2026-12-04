@@ -36,6 +36,8 @@ export interface SendInvoiceEmailOptions {
   smtpHost?: string | null;
   smtpPort?: number | null;
   smtpSecure?: boolean | number | null;
+  customSmtpUser?: string | null;
+  customSmtpPass?: string | null;
   smtpUser?: string | null;
   smtpPass?: string | null;
 }
@@ -500,7 +502,7 @@ export async function sendInvoiceEmail(options: SendInvoiceEmailOptions) {
 
   const activeDeliveryProvider =
     options.deliveryProvider ||
-    (options.smtpHost && options.smtpUser && options.smtpPass
+    (options.smtpHost && options.customSmtpUser && options.customSmtpPass
       ? 'CUSTOM_SMTP'
       : options.smtpUser && options.smtpPass
       ? 'GMAIL_SMTP'
@@ -511,8 +513,12 @@ export async function sendInvoiceEmail(options: SendInvoiceEmailOptions) {
     options.smtpSecure !== undefined && options.smtpSecure !== null
       ? Boolean(options.smtpSecure)
       : process.env.SMTP_SECURE === 'true' || activeSmtpPort === 465;
-  const activeSmtpUser = options.smtpUser?.trim() || process.env.SMTP_USER;
-  const activeSmtpPass = options.smtpPass?.trim() || process.env.SMTP_PASS;
+  const activeCustomSmtpUser =
+    options.customSmtpUser?.trim() || process.env.CUSTOM_SMTP_USER || process.env.SMTP_USER;
+  const activeCustomSmtpPass =
+    options.customSmtpPass?.trim() || process.env.CUSTOM_SMTP_PASS || process.env.SMTP_PASS;
+  const activeGmailUser = options.smtpUser?.trim() || process.env.SMTP_USER;
+  const activeGmailPass = options.smtpPass?.trim() || process.env.SMTP_PASS;
 
   const pdfAttachments = pdfBuffer
     ? [
@@ -526,20 +532,25 @@ export async function sendInvoiceEmail(options: SendInvoiceEmailOptions) {
   // -------------------------------------------------------------
   // PROVIDER 1: CUSTOM SMTP (Office / Microsoft 365 / Zoho / cPanel)
   // -------------------------------------------------------------
-  if (activeDeliveryProvider === 'CUSTOM_SMTP' && activeSmtpHost && activeSmtpUser && activeSmtpPass) {
+  if (
+    activeDeliveryProvider === 'CUSTOM_SMTP' &&
+    activeSmtpHost &&
+    activeCustomSmtpUser &&
+    activeCustomSmtpPass
+  ) {
     try {
       const transporter = nodemailer.createTransport({
         host: activeSmtpHost,
         port: activeSmtpPort,
         secure: activeSmtpSecure,
         auth: {
-          user: activeSmtpUser,
-          pass: activeSmtpPass,
+          user: activeCustomSmtpUser,
+          pass: activeCustomSmtpPass,
         },
       });
 
-      const fromAddress = activeSmtpUser.includes('@')
-        ? `"${extractedName || fromName || 'Artisan Ledger'}" <${activeSmtpUser}>`
+      const fromAddress = activeCustomSmtpUser.includes('@')
+        ? `"${extractedName || fromName || 'Artisan Ledger'}" <${activeCustomSmtpUser}>`
         : senderFrom;
 
       const info = await transporter.sendMail({
@@ -580,18 +591,18 @@ export async function sendInvoiceEmail(options: SendInvoiceEmailOptions) {
   // -------------------------------------------------------------
   // PROVIDER 2: GMAIL SMTP (Supports unlimited To, CC, BCC)
   // -------------------------------------------------------------
-  if (activeDeliveryProvider === 'GMAIL_SMTP' && activeSmtpUser && activeSmtpPass) {
+  if (activeDeliveryProvider === 'GMAIL_SMTP' && activeGmailUser && activeGmailPass) {
     try {
       const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: activeSmtpUser,
-          pass: activeSmtpPass.replace(/\s+/g, ''), // Strip spaces from 16-character Google App Passwords
+          user: activeGmailUser,
+          pass: activeGmailPass.replace(/\s+/g, ''), // Strip spaces from 16-character Google App Passwords
         },
       });
 
       const info = await transporter.sendMail({
-        from: `"${extractedName || fromName || "Artisan Ledger"}" <${activeSmtpUser}>`,
+        from: `"${extractedName || fromName || "Artisan Ledger"}" <${activeGmailUser}>`,
         to: toList,
         ...(ccList.length > 0 ? { cc: ccList } : {}),
         ...(bccList.length > 0 ? { bcc: bccList } : {}),

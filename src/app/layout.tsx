@@ -1,5 +1,37 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Newsreader, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-newsreader',
+});
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-geist-sans',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-geist-mono',
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F0EBE1' },
+    { media: '(prefers-color-scheme: dark)', color: '#111215' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: 'Artisan Ledger — Self-Hosted Archival Invoicing Platform',
@@ -24,7 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable}`}
+    >
       <head>
         <meta name="color-scheme" content="light dark" />
         <script
@@ -45,7 +81,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-obsidian text-paper antialiased">
+      <body className="min-h-screen bg-obsidian text-paper font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only fixed top-3 left-3 z-[100] px-4 py-2 bg-bone text-obsidian font-mono text-xs font-bold uppercase tracking-widest rounded-[2px] shadow-md"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

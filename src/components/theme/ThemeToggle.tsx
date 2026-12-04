@@ -83,6 +83,8 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
 
   return (
     <div
+      role="group"
+      aria-label="Color theme"
       className={`inline-flex items-center p-0.5 bg-obsidian border border-obsidian-border rounded-[2px] text-xs font-mono select-none ${className}`}
       title={`Theme: ${theme.toUpperCase()}`}
     >
@@ -90,39 +92,42 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
         type="button"
         onClick={() => handleSelect('light')}
         aria-label="Switch to light theme"
-        className={`p-1.5 rounded-[1px] transition-colors ${
+        aria-pressed={mounted ? theme === 'light' : undefined}
+        className={`min-w-[32px] min-h-[32px] p-2 inline-flex items-center justify-center rounded-[1px] transition-colors ${
           mounted && theme === 'light'
             ? 'bg-bone text-ink-primary font-bold shadow-xs'
             : 'text-ink-ghost hover:text-paper'
         }`}
       >
-        <Sun className="w-3.5 h-3.5" />
+        <Sun className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
 
       <button
         type="button"
         onClick={() => handleSelect('dark')}
         aria-label="Switch to dark theme"
-        className={`p-1.5 rounded-[1px] transition-colors ${
+        aria-pressed={mounted ? theme === 'dark' : undefined}
+        className={`min-w-[32px] min-h-[32px] p-2 inline-flex items-center justify-center rounded-[1px] transition-colors ${
           mounted && theme === 'dark'
             ? 'bg-bone text-ink-primary font-bold shadow-xs'
             : 'text-ink-ghost hover:text-paper'
         }`}
       >
-        <Moon className="w-3.5 h-3.5" />
+        <Moon className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
 
       <button
         type="button"
         onClick={() => handleSelect('system')}
         aria-label="Follow system theme"
-        className={`p-1.5 rounded-[1px] transition-colors ${
+        aria-pressed={mounted ? theme === 'system' : undefined}
+        className={`min-w-[32px] min-h-[32px] p-2 inline-flex items-center justify-center rounded-[1px] transition-colors ${
           mounted && theme === 'system'
             ? 'bg-bone text-ink-primary font-bold shadow-xs'
             : 'text-ink-ghost hover:text-paper'
         }`}
       >
-        <Laptop className="w-3.5 h-3.5" />
+        <Laptop className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
     </div>
   );

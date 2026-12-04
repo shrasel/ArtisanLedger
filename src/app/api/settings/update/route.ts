@@ -66,6 +66,14 @@ export async function POST(req: NextRequest) {
               ? 1
               : 0
             : session.organization.smtpSecure ?? 0,
+        customSmtpUser:
+          body.customSmtpUser !== undefined
+            ? body.customSmtpUser || null
+            : session.organization.customSmtpUser,
+        customSmtpPass:
+          body.customSmtpPass !== undefined
+            ? body.customSmtpPass || null
+            : session.organization.customSmtpPass,
         smtpUser: body.smtpUser !== undefined ? body.smtpUser || null : session.organization.smtpUser,
         smtpPass: body.smtpPass !== undefined ? body.smtpPass || null : session.organization.smtpPass,
         emailFrom:

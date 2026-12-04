@@ -254,12 +254,12 @@ export function DispatchInvoiceModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/85 backdrop-blur-sm p-3 md:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/85 backdrop-blur-sm p-3 md:p-6 overflow-y-auto overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dispatch-studio-title"
     >
-      <div className="w-full max-w-[1260px] bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="w-full max-w-[1260px] bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] flex flex-col max-h-[92dvh] overflow-hidden">
         {/* Top Modal Header */}
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-paper-dark border-b border-bone flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
@@ -281,16 +281,20 @@ export function DispatchInvoiceModal({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="p-1.5 text-ink-secondary hover:text-ink-primary border border-transparent hover:border-bone rounded-[2px] transition-colors shrink-0"
+            aria-label="Close Preview"
+            className="min-w-[36px] min-h-[36px] p-1.5 inline-flex items-center justify-center text-ink-secondary hover:text-ink-primary border border-transparent hover:border-bone rounded-[2px] transition-colors shrink-0"
             title="Close Preview"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Server / Provider Delivery Error Banner (Always visible across desktop & mobile) */}
         {dispatchError && (
-          <div className="px-4 sm:px-6 py-3 bg-status-vermilion/10 border-b border-status-vermilion text-status-vermilion text-xs shrink-0 flex items-start justify-between gap-3">
+          <div
+            role="alert"
+            className="px-4 sm:px-6 py-3 bg-status-vermilion/10 border-b border-status-vermilion text-status-vermilion text-xs shrink-0 flex items-start justify-between gap-3"
+          >
             <div className="flex items-start gap-2.5 min-w-0">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="space-y-1 min-w-0">

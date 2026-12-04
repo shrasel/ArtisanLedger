@@ -288,9 +288,9 @@ export function BankWalletStack({
                       type="button"
                       disabled={busyId === activeAccount.id}
                       onClick={() => handleSetDefault(activeAccount.id)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[2px] font-semibold transition-colors ${CARD_PALETTES[0].actionBtn}`}
+                      className={`min-h-[32px] inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider rounded-[2px] font-semibold transition-colors ${CARD_PALETTES[0].actionBtn}`}
                     >
-                      <Check className="w-3 h-3" />
+                      <Check className="w-3 h-3" aria-hidden="true" />
                       <span>Set Default</span>
                     </button>
                   )}
@@ -298,18 +298,20 @@ export function BankWalletStack({
                     type="button"
                     onClick={() => openEditForm(activeAccount)}
                     title="Edit bank account"
-                    className={`p-1.5 rounded-[2px] transition-colors ${CARD_PALETTES[0].iconBtn}`}
+                    aria-label={`Edit bank account ${activeAccount.bankName || activeAccount.label}`}
+                    className={`min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center rounded-[2px] transition-colors ${CARD_PALETTES[0].iconBtn}`}
                   >
-                    <Pencil className="w-3.5 h-3.5" />
+                    <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     disabled={busyId === activeAccount.id}
                     onClick={() => handleDelete(activeAccount.id)}
                     title="Delete bank account"
-                    className={`p-1.5 rounded-[2px] transition-colors ${CARD_PALETTES[0].deleteBtn}`}
+                    aria-label={`Delete bank account ${activeAccount.bankName || activeAccount.label}`}
+                    className={`min-w-[32px] min-h-[32px] p-1.5 inline-flex items-center justify-center rounded-[2px] transition-colors ${CARD_PALETTES[0].deleteBtn}`}
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>

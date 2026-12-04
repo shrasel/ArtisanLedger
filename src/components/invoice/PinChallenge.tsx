@@ -193,7 +193,8 @@ export function PinChallenge({
                 return (
                   <div
                     key={idx}
-                    className={`w-10 h-12 md:w-12 md:h-14 border rounded-[2px] flex items-center justify-center font-mono text-xl font-bold transition-all select-none ${
+                    aria-hidden="true"
+                    className={`w-10 h-12 md:w-12 md:h-14 border rounded-[2px] flex items-center justify-center font-mono text-xl font-bold transition-colors select-none ${
                       char
                         ? 'border-ink-primary bg-paper-dark text-ink-primary'
                         : isActiveSlot
@@ -211,9 +212,9 @@ export function PinChallenge({
               <button
                 type="button"
                 onClick={handlePasteFromClipboard}
-                className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-primary bg-paper-dark hover:bg-bone/60 border border-bone rounded-[1px] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-ink-primary bg-paper-dark hover:bg-bone/60 border border-bone rounded-[1px] transition-colors"
               >
-                <ClipboardPaste className="w-3 h-3" />
+                <ClipboardPaste className="w-3 h-3" aria-hidden="true" />
                 <span>Paste PIN from Clipboard</span>
               </button>
               <p className="text-[11px] font-sans text-center text-ink-secondary">
@@ -224,8 +225,11 @@ export function PinChallenge({
 
           {/* Error Message */}
           {error && (
-            <div className="p-2.5 bg-status-vermilion/10 border border-status-vermilion text-status-vermilion text-xs font-mono flex items-center justify-center gap-2 rounded-[1px] text-center">
-              <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+            <div
+              role="alert"
+              className="p-2.5 bg-status-vermilion/10 border border-status-vermilion text-status-vermilion text-xs font-mono flex items-center justify-center gap-2 rounded-[1px] text-center"
+            >
+              <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
@@ -237,7 +241,7 @@ export function PinChallenge({
                 key={num}
                 type="button"
                 onClick={() => handleDigit(num)}
-                className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-base font-bold text-ink-primary rounded-[1px] active:scale-95 transition-all"
+                className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-base font-bold text-ink-primary rounded-[1px] active:scale-95 transition-[background-color,transform]"
               >
                 {num}
               </button>
@@ -245,21 +249,23 @@ export function PinChallenge({
             <button
               type="button"
               onClick={handleClear}
-              className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-xs uppercase tracking-wider text-ink-secondary rounded-[1px] active:scale-95 transition-all"
+              aria-label="Clear PIN"
+              className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-xs uppercase tracking-wider text-ink-secondary rounded-[1px] active:scale-95 transition-[background-color,transform]"
             >
               Clear
             </button>
             <button
               type="button"
               onClick={() => handleDigit('0')}
-              className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-base font-bold text-ink-primary rounded-[1px] active:scale-95 transition-all"
+              className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-base font-bold text-ink-primary rounded-[1px] active:scale-95 transition-[background-color,transform]"
             >
               0
             </button>
             <button
               type="button"
               onClick={handleBackspace}
-              className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-xs uppercase tracking-wider text-ink-secondary rounded-[1px] active:scale-95 transition-all"
+              aria-label="Delete last digit"
+              className="h-11 bg-paper-dark hover:bg-bone/50 border border-bone font-mono text-xs uppercase tracking-wider text-ink-secondary rounded-[1px] active:scale-95 transition-[background-color,transform]"
             >
               Del
             </button>
@@ -270,7 +276,7 @@ export function PinChallenge({
             <button
               type="submit"
               disabled={isPending || pin.length < 4}
-              className="w-full py-3 bg-ink-primary hover:bg-black disabled:opacity-40 text-paper font-mono text-xs uppercase tracking-[0.2em] font-bold rounded-[1px] flex items-center justify-center gap-2 transition-all shadow-md"
+              className="w-full py-3 bg-ink-primary hover:bg-black disabled:opacity-40 text-paper font-mono text-xs uppercase tracking-[0.2em] font-bold rounded-[1px] flex items-center justify-center gap-2 transition-colors shadow-md"
             >
               {isPending ? (
                 <>
