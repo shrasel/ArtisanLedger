@@ -136,7 +136,11 @@ Visit [http://localhost:3000](http://localhost:3000) to open the platform.
 
 ## ✦ Deployment
 
-Vercel deploys `develop` to staging and `main` to production. Each environment has an isolated Neon Postgres database and environment-scoped credentials. Set `DATABASE_URL`, `SESSION_SECRET`, `APP_URL`, and any enabled provider credentials in Vercel before deployment.
+Create a feature branch from `develop` and open a pull request into `develop`. GitHub Actions runs the regression suite and production build on pull requests and pushes to `develop` and `main`. Review and merge the pull request after the checks pass.
+
+Vercel's Git integration builds branch previews, deploys `develop` to the preview environment, and deploys `main` to production. Promote changes to production through a reviewed pull request from `develop` to `main`. Configure branch protection in GitHub to require the **Test and build** check and an approving review; the workflow alone does not prevent direct pushes or merges with failed checks.
+
+Each environment needs its own Neon Postgres database and environment-scoped credentials. Configure `DATABASE_URL`, a strong `SESSION_SECRET`, and `APP_URL` in Vercel. Password recovery additionally requires `RESEND_API_KEY` and `EMAIL_FROM` with a sender verified by Resend. Vercel preview URLs may be protected by Vercel Authentication. The current in-memory rate limiter is per application instance and should be replaced with a shared store before relying on it as a distributed abuse control.
 
 ---
 
