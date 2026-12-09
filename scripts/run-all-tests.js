@@ -502,3 +502,26 @@ console.log('   ALL 10 VERIFICATION SUITES PASSED WITH 100% SUCCESS');
 console.log('==============================================================\n');
 
 
+
+// Password recovery security primitives: expiry validation, purpose, and invalidation.
+(async () => {
+  const ts = require('typescript');
+  const Module = require('module');
+  const securityPath = path.join(rootDir, 'src/lib/password-security.ts');
+  const compiled = ts.transpileModule(fs.readFileSync(securityPath, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const securityModule = new Module(securityPath, module);
+  securityModule.filename = securityPath;
+  securityModule.paths = module.paths;
+  securityModule._compile(compiled, securityPath);
+  const { makeResetToken, checkResetToken, validNewPassword, passwordVersion } = securityModule.exports;
+  process.env.SESSION_SECRET = 'test-secret-for-password-recovery-at-least-32-bytes';
+  const token = await makeResetToken('test-user', 'old-hash');
+  assert.strictEqual(await checkResetToken(token, 'old-hash', 'test-user'), true);
+  assert.strictEqual(await checkResetToken(token, 'new-hash', 'test-user'), false);
+  assert.strictEqual(await checkResetToken(token, 'old-hash', 'other-user'), false);
+  assert.strictEqual(validNewPassword('short'), false);
+  assert.strictEqual(validNewPassword('a'.repeat(73)), false);
+  assert.strictEqual(validNewPassword('a suitable passphrase'), true);
+  assert.notStrictEqual(passwordVersion('old-hash'), passwordVersion('new-hash'));
+  console.log('Password recovery cryptographic checks passed.');
+})().catch((error) => { console.error(error); process.exitCode = 1; });

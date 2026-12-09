@@ -88,6 +88,7 @@ export default function LoginPage() {
               >
                 Password
               </label>
+              <Link href="/forgot-password" className="text-xs text-ink-secondary underline">Forgot password?</Link>
             </div>
             <input
               id="login-password"
