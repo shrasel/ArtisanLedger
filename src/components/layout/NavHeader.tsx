@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FileText, Settings, LogOut, Users } from 'lucide-react';
+import { FileText, Settings, LogOut, Users, UserRound } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { logoutAction } from '@/app/(auth)/actions';
 import { ArtisanLogo } from '@/components/brand/ArtisanLogo';
@@ -28,6 +28,7 @@ export function NavHeader({ companyName }: NavHeaderProps) {
       icon: Users,
       isActive: pathname.startsWith('/clients'),
     },
+    { href: '/profile', label: 'Profile', icon: UserRound, isActive: pathname.startsWith('/profile') },
     {
       href: '/settings',
       label: 'Settings',
@@ -101,7 +102,7 @@ export function NavHeader({ companyName }: NavHeaderProps) {
         {/* Mobile Navigation Strip (Visible on iPhone / Android < 768px) */}
         <nav
           aria-label="Mobile Navigation"
-          className="md:hidden grid grid-cols-3 gap-1 py-1.5 border-t border-obsidian-border/70 font-mono text-[11px] uppercase tracking-wider"
+          className="md:hidden grid grid-cols-4 gap-1 py-1.5 border-t border-obsidian-border/70 font-mono text-[11px] uppercase tracking-wider"
         >
           {navItems.map((item) => {
             const Icon = item.icon;

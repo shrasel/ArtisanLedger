@@ -7,6 +7,7 @@ import { eq } from 'drizzle-orm';
 import { hashPassword, verifyPassword, createSession, destroySession, getSession } from '@/lib/auth';
 import { checkRateLimit, recordRateLimitFailure, clearRateLimit } from '@/lib/rateLimit';
 import { redirect } from 'next/navigation';
+import { validNewPassword } from '@/lib/password-security';
 
 export async function registerAction(formData: FormData) {
   const email = (formData.get('email') as string)?.trim().toLowerCase();
@@ -17,8 +18,8 @@ export async function registerAction(formData: FormData) {
     return { error: 'Email and password are required.' };
   }
 
-  if (password.length < 6) {
-    return { error: 'Password must be at least 6 characters.' };
+  if (!validNewPassword(password)) {
+    return { error: 'Password must be at least 8 characters and no more than 72 UTF-8 bytes.' };
   }
 
   // Check if user already exists

@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import { getDb } from '@/db';
 import { users, organizations, type User, type Organization } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { passwordVersion } from '@/lib/password-security';
 
 if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
   console.warn(
@@ -29,7 +30,9 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 export async function createSession(userId: string) {
-  const jwt = await new SignJWT({ userId })
+  const [user] = await getDb().select().from(users).where(eq(users.id, userId)).limit(1);
+  if (!user) throw new Error('User not found');
+  const jwt = await new SignJWT({ userId, passwordVersion: passwordVersion(user.passwordHash) })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime(SESSION_EXPIRY)
@@ -87,7 +90,7 @@ export async function getSession(): Promise<SessionData | null> {
 
     const userList = await getDb().select().from(users).where(eq(users.id, userId)).limit(1);
     const user = userList[0];
-    if (!user) return null;
+    if (!user || payload.passwordVersion !== passwordVersion(user.passwordHash)) return null;
 
     const orgList = await getDb().select().from(organizations).where(eq(organizations.userId, user.id)).limit(1);
     const organization = orgList[0] || null;
