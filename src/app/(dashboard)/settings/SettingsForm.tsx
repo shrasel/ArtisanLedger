@@ -2,10 +2,9 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Building2, Landmark, Settings2, Save, Check, Loader2, FileText, User, Mail, Users } from 'lucide-react';
-import type { Organization, Client, BankAccount } from '@/db/schema';
+import { Building2, Landmark, Settings2, Save, Check, Loader2, FileText, User, Mail } from 'lucide-react';
+import type { Organization, BankAccount } from '@/db/schema';
 import { BankWalletStack } from '@/components/settings/BankWalletStack';
-import { ClientWalletStack } from '@/components/settings/ClientWalletStack';
 import {
   parsePercentToBasisPoints,
   formatInvoiceNumber,
@@ -17,13 +16,11 @@ import {
 
 interface SettingsFormProps {
   organization: Organization;
-  clientsList?: Client[];
   initialBankAccounts?: BankAccount[];
 }
 
 export function SettingsForm({
   organization,
-  clientsList = [],
   initialBankAccounts = [],
 }: SettingsFormProps) {
   const router = useRouter();
@@ -143,31 +140,8 @@ export function SettingsForm({
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* TOP ROW LEFT: CLIENTS DIRECTORY */}
-        <div
-          id="clients"
-          className="bg-obsidian-light border border-obsidian-border rounded-[2px] p-5 sm:p-6 space-y-4 h-full"
-        >
-          <div className="flex items-center gap-2 pb-3 border-b border-obsidian-border text-paper">
-            <Users className="w-4 h-4 text-status-brass shrink-0" />
-            <div>
-              <h2 className="font-serif text-lg font-bold leading-none">
-                Clients Directory
-              </h2>
-              <span className="text-[10px] font-sans text-bone-dark block mt-1">
-                Manage client entities, set your default billing recipient, and originate invoices directly.
-              </span>
-            </div>
-          </div>
-
-          <ClientWalletStack
-            initialClients={clientsList}
-            initialDefaultClientId={organization.defaultClientId}
-          />
-        </div>
-
-        {/* TOP ROW RIGHT: BANKING & WIRE ACCOUNTS */}
+      <div className="grid grid-cols-1 gap-6">
+        {/* Banking & wire accounts */}
         <div className="bg-obsidian-light border border-obsidian-border rounded-[2px] p-5 sm:p-6 flex flex-col justify-between space-y-5 h-full">
           <div className="space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-obsidian-border text-paper">

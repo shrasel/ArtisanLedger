@@ -361,6 +361,15 @@ assert.ok(
   'NavHeader.tsx must provide primary/mobile navigation including Clients'
 );
 
+const clientsPageSource = fs.readFileSync(
+  path.join(rootDir, 'src', 'app', '(dashboard)', 'clients', 'page.tsx'),
+  'utf8'
+);
+assert.ok(
+  clientsPageSource.includes('ClientWalletStack') && !clientsPageSource.includes("redirect('/settings#clients')"),
+  'Clients must be a dedicated workspace rather than a redirect into Settings'
+);
+
 const invoicesPageSource = fs.readFileSync(
   path.join(rootDir, 'src', 'app', '(dashboard)', 'invoices', 'page.tsx'),
   'utf8'
