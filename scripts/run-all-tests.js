@@ -419,8 +419,9 @@ assert.ok(
   publicPlaygroundSource.includes("'use client'") &&
     publicPlaygroundSource.includes('LineItemEditor') &&
     publicPlaygroundSource.includes('Nothing is saved') &&
+    publicPlaygroundSource.includes('mx-auto w-full max-w-4xl') &&
     !publicPlaygroundSource.includes('fetch('),
-  'Public invoice playground must be editable client-side and make no network request'
+  'Public invoice playground must be centered, editable client-side, and make no network request'
 );
 console.log('  ✓ Passed: Editorial color palette, light/dark contrast, and universal responsive layouts verified.\n');
 

@@ -31,7 +31,7 @@ export function PublicInvoicePlayground() {
   );
 
   return (
-    <section className="w-full max-w-4xl px-4 pb-20" aria-labelledby="invoice-playground-title">
+    <section className="mx-auto w-full max-w-4xl px-4 pb-20" aria-labelledby="invoice-playground-title">
       <div className="overflow-hidden rounded-[2px] border border-bone bg-paper text-ink-primary shadow-sheet">
         <div className="flex flex-col gap-3 border-b border-bone bg-paper-dark px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
