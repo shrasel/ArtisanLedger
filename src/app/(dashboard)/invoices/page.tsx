@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices, clients } from '@/db/schema';
 import { eq, desc } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -32,7 +32,7 @@ export default async function InvoicesListPage({
 
   // Fetch all invoices & bank accounts for org
   const [allInvoices, bankAccountsList] = await Promise.all([
-    db
+    getDb()
       .select({
         invoice: invoices,
         client: clients,

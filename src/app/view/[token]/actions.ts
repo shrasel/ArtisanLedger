@@ -1,6 +1,6 @@
 'use server';
 
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
@@ -26,7 +26,7 @@ export async function verifyPinAndUnlock(token: string, pin: string) {
       };
     }
 
-    const list = await db.select().from(invoices).where(eq(invoices.accessToken, token)).limit(1);
+    const list = await getDb().select().from(invoices).where(eq(invoices.accessToken, token)).limit(1);
     const invoice = list[0];
 
     if (!invoice) {
@@ -67,7 +67,7 @@ export async function verifyPinAndUnlock(token: string, pin: string) {
       updatePayload.status = 'VIEWED';
     }
 
-    await db.update(invoices).set(updatePayload).where(eq(invoices.id, invoice.id));
+    await getDb().update(invoices).set(updatePayload).where(eq(invoices.id, invoice.id));
 
     return { success: true };
   } catch (err: unknown) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices, invoiceItems, organizations, clients } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { hasInvoiceViewAccess } from '@/lib/auth';
@@ -17,7 +17,7 @@ export default async function ViewInvoicePage({
   const { token } = await params;
 
   // Find invoice by token
-  const invList = await db.select().from(invoices).where(eq(invoices.accessToken, token)).limit(1);
+  const invList = await getDb().select().from(invoices).where(eq(invoices.accessToken, token)).limit(1);
   const invoice = invList[0];
 
   if (!invoice) {
@@ -40,20 +40,20 @@ export default async function ViewInvoicePage({
   const initiallyUnlocked = await hasInvoiceViewAccess(token);
 
   // Fetch items, org, client
-  const items = await db
+  const items = await getDb()
     .select()
     .from(invoiceItems)
     .where(eq(invoiceItems.invoiceId, invoice.id))
     .orderBy(invoiceItems.sortOrder);
 
-  const orgList = await db
+  const orgList = await getDb()
     .select()
     .from(organizations)
     .where(eq(organizations.id, invoice.orgId))
     .limit(1);
   const organization = orgList[0];
 
-  const clientList = await db
+  const clientList = await getDb()
     .select()
     .from(clients)
     .where(eq(clients.id, invoice.clientId))

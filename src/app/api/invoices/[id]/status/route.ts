@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -21,7 +21,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
     }
 
-    await db
+    await getDb()
       .update(invoices)
       .set({ status })
       .where(and(eq(invoices.id, id), eq(invoices.orgId, session.organization.id)));

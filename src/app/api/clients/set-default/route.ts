@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { clients, organizations } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Verify client belongs to organization
-    const existing = await db
+    const existing = await getDb()
       .select()
       .from(clients)
       .where(and(eq(clients.id, id), eq(clients.orgId, orgId)))
@@ -30,11 +30,11 @@ export async function POST(req: NextRequest) {
     }
 
     // Clear previous default
-    await db.update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, orgId));
+    await getDb().update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, orgId));
 
     // Set new default
-    await db.update(clients).set({ isDefault: 1 }).where(eq(clients.id, id));
-    await db.update(organizations).set({ defaultClientId: id }).where(eq(organizations.id, orgId));
+    await getDb().update(clients).set({ isDefault: 1 }).where(eq(clients.id, id));
+    await getDb().update(organizations).set({ defaultClientId: id }).where(eq(organizations.id, orgId));
 
     return NextResponse.json({ success: true, defaultClientId: id });
   } catch (err: unknown) {

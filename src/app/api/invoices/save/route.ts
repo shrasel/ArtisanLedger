@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices, invoiceItems, organizations } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
 
     if (id) {
       // Update existing
-      const existing = await db
+      const existing = await getDb()
         .select()
         .from(invoices)
         .where(and(eq(invoices.id, id), eq(invoices.orgId, orgId)))
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Invoice not found or unauthorized' }, { status: 404 });
       }
 
-      await db
+      await getDb()
         .update(invoices)
         .set({
           clientId,
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
         .where(eq(invoices.id, id));
 
       // Replace items
-      await db.delete(invoiceItems).where(eq(invoiceItems.invoiceId, id));
+      await getDb().delete(invoiceItems).where(eq(invoiceItems.invoiceId, id));
 
       if (items.length > 0) {
         const itemRows = items.map((it: any, index: number) => ({
@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
           totalCents: it.totalCents || 0,
           sortOrder: index,
         }));
-        await db.insert(invoiceItems).values(itemRows);
+        await getDb().insert(invoiceItems).values(itemRows);
       }
     } else {
       // Create new
@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
       const rawPin = generatePasscode();
       const hashedPin = await hashPasscode(rawPin);
 
-      const [newInvoice] = await db
+      const [newInvoice] = await getDb()
         .insert(invoices)
         .values({
           orgId,
@@ -165,19 +165,19 @@ export async function POST(req: NextRequest) {
           totalCents: it.totalCents || 0,
           sortOrder: index,
         }));
-        await db.insert(invoiceItems).values(itemRows);
+        await getDb().insert(invoiceItems).values(itemRows);
       }
 
       // Increment organization's nextInvoiceNumber if matches
       if (session.organization.nextInvoiceNumber) {
-        await db
+        await getDb()
           .update(organizations)
           .set({ nextInvoiceNumber: session.organization.nextInvoiceNumber + 1 })
           .where(eq(organizations.id, orgId));
       }
     }
 
-    const [saved] = await db.select().from(invoices).where(eq(invoices.id, savedInvoiceId)).limit(1);
+    const [saved] = await getDb().select().from(invoices).where(eq(invoices.id, savedInvoiceId)).limit(1);
 
     return NextResponse.json({ success: true, invoice: saved });
   } catch (err: unknown) {

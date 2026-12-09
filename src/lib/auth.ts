@@ -1,7 +1,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import bcrypt from 'bcryptjs';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { users, organizations, type User, type Organization } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 
@@ -85,11 +85,11 @@ export async function getSession(): Promise<SessionData | null> {
     const userId = payload.userId as string;
     if (!userId) return null;
 
-    const userList = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+    const userList = await getDb().select().from(users).where(eq(users.id, userId)).limit(1);
     const user = userList[0];
     if (!user) return null;
 
-    const orgList = await db.select().from(organizations).where(eq(organizations.userId, user.id)).limit(1);
+    const orgList = await getDb().select().from(organizations).where(eq(organizations.userId, user.id)).limit(1);
     const organization = orgList[0] || null;
 
     return { user, organization };

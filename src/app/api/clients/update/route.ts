@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { clients, organizations } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Verify client belongs to organization
-    const existing = await db
+    const existing = await getDb()
       .select()
       .from(clients)
       .where(and(eq(clients.id, id), eq(clients.orgId, orgId)))
@@ -31,11 +31,11 @@ export async function POST(req: NextRequest) {
 
     // If setting as default, clear other defaults in org first
     if (isDefault) {
-      await db.update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, orgId));
-      await db.update(organizations).set({ defaultClientId: id }).where(eq(organizations.id, orgId));
+      await getDb().update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, orgId));
+      await getDb().update(organizations).set({ defaultClientId: id }).where(eq(organizations.id, orgId));
     }
 
-    await db
+    await getDb()
       .update(clients)
       .set({
         name,
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       })
       .where(eq(clients.id, id));
 
-    const [updatedClient] = await db.select().from(clients).where(eq(clients.id, id)).limit(1);
+    const [updatedClient] = await getDb().select().from(clients).where(eq(clients.id, id)).limit(1);
 
     return NextResponse.json({ success: true, client: updatedClient });
   } catch (err: unknown) {

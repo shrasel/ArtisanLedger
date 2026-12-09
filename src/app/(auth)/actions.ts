@@ -1,7 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { users, organizations, bankAccounts } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { hashPassword, verifyPassword, createSession, destroySession, getSession } from '@/lib/auth';
@@ -22,13 +22,13 @@ export async function registerAction(formData: FormData) {
   }
 
   // Check if user already exists
-  const existing = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  const existing = await getDb().select().from(users).where(eq(users.email, email)).limit(1);
   if (existing[0]) {
     return { error: 'An account with this email address already exists.' };
   }
 
   const passwordHash = await hashPassword(password);
-  const [newUser] = await db
+  const [newUser] = await getDb()
     .insert(users)
     .values({
       email,
@@ -64,7 +64,7 @@ export async function loginAction(formData: FormData) {
     };
   }
 
-  const userList = await db.select().from(users).where(eq(users.email, email)).limit(1);
+  const userList = await getDb().select().from(users).where(eq(users.email, email)).limit(1);
   const user = userList[0];
 
   if (!user) {
@@ -82,7 +82,7 @@ export async function loginAction(formData: FormData) {
   await createSession(user.id);
 
   // Check if organization exists
-  const orgList = await db.select().from(organizations).where(eq(organizations.userId, user.id)).limit(1);
+  const orgList = await getDb().select().from(organizations).where(eq(organizations.userId, user.id)).limit(1);
   if (!orgList[0]) {
     redirect('/onboarding');
   } else {
@@ -122,11 +122,11 @@ export async function saveOnboardingAction(data: {
 
   // Update user's name & phone if provided
   if (data.fullName) {
-    await db.update(users).set({ fullName: data.fullName }).where(eq(users.id, session.user.id));
+    await getDb().update(users).set({ fullName: data.fullName }).where(eq(users.id, session.user.id));
   }
 
   // Check if organization already exists
-  const existingOrg = await db
+  const existingOrg = await getDb()
     .select()
     .from(organizations)
     .where(eq(organizations.userId, session.user.id))
@@ -135,7 +135,7 @@ export async function saveOnboardingAction(data: {
   let activeOrgId = existingOrg[0]?.id;
 
   if (existingOrg[0]) {
-    await db
+    await getDb()
       .update(organizations)
       .set({
         companyName: data.companyName,
@@ -158,7 +158,7 @@ export async function saveOnboardingAction(data: {
       })
       .where(eq(organizations.id, existingOrg[0].id));
   } else {
-    const [createdOrg] = await db
+    const [createdOrg] = await getDb()
       .insert(organizations)
       .values({
         userId: session.user.id,
@@ -190,14 +190,14 @@ export async function saveOnboardingAction(data: {
     activeOrgId &&
     (data.bankName?.trim() || data.accountNumber?.trim() || data.routingNumber?.trim())
   ) {
-    const existingBanks = await db
+    const existingBanks = await getDb()
       .select()
       .from(bankAccounts)
       .where(eq(bankAccounts.orgId, activeOrgId))
       .limit(1);
 
     if (existingBanks.length === 0) {
-      await db.insert(bankAccounts).values({
+      await getDb().insert(bankAccounts).values({
         orgId: activeOrgId,
         label: data.bankName ? `${data.bankName.trim()} Primary` : 'Primary Wire Account',
         bankName: data.bankName?.trim() || null,

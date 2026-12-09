@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { organizations, clients } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
 
-    await db
+    await getDb()
       .update(organizations)
       .set({
         entityType: body.entityType === 'INDIVIDUAL' ? 'INDIVIDUAL' : 'FIRM',
@@ -88,9 +88,9 @@ export async function POST(req: NextRequest) {
       .where(eq(organizations.id, session.organization.id));
 
     if (body.defaultClientId !== undefined) {
-      await db.update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, session.organization.id));
+      await getDb().update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, session.organization.id));
       if (body.defaultClientId) {
-        await db.update(clients).set({ isDefault: 1 }).where(eq(clients.id, body.defaultClientId));
+        await getDb().update(clients).set({ isDefault: 1 }).where(eq(clients.id, body.defaultClientId));
       }
     }
 

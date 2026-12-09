@@ -1,6 +1,6 @@
 import React from 'react';
 import { notFound, redirect } from 'next/navigation';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices, invoiceItems, clients } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -23,7 +23,7 @@ export default async function InvoiceDetailPage({
   const orgId = session.organization.id;
 
   // Fetch invoice
-  const invList = await db
+  const invList = await getDb()
     .select()
     .from(invoices)
     .where(and(eq(invoices.id, id), eq(invoices.orgId, orgId)))
@@ -35,7 +35,7 @@ export default async function InvoiceDetailPage({
   }
 
   // Fetch line items
-  const items = await db
+  const items = await getDb()
     .select()
     .from(invoiceItems)
     .where(eq(invoiceItems.invoiceId, invoice.id))
@@ -43,7 +43,7 @@ export default async function InvoiceDetailPage({
 
   // Fetch clients & bank accounts
   const [clientList, bankAccountsList] = await Promise.all([
-    db.select().from(clients).where(eq(clients.orgId, orgId)),
+    getDb().select().from(clients).where(eq(clients.orgId, orgId)),
     getOrgBankAccounts(orgId),
   ]);
 

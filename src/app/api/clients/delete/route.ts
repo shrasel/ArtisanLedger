@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { clients, invoices, invoiceItems, organizations } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     const orgId = session.organization.id;
 
     // Verify client belongs to organization
-    const existingClient = await db
+    const existingClient = await getDb()
       .select()
       .from(clients)
       .where(and(eq(clients.id, clientId), eq(clients.orgId, orgId)))
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Check associated invoices
-    const clientInvoices = await db
+    const clientInvoices = await getDb()
       .select()
       .from(invoices)
       .where(and(eq(invoices.clientId, clientId), eq(invoices.orgId, orgId)));
@@ -51,23 +51,23 @@ export async function POST(req: NextRequest) {
     // If cascade confirmed, delete associated invoice items and invoices
     if (clientInvoices.length > 0 && cascade) {
       for (const inv of clientInvoices) {
-        await db.delete(invoiceItems).where(eq(invoiceItems.invoiceId, inv.id));
+        await getDb().delete(invoiceItems).where(eq(invoiceItems.invoiceId, inv.id));
       }
-      await db
+      await getDb()
         .delete(invoices)
         .where(and(eq(invoices.clientId, clientId), eq(invoices.orgId, orgId)));
     }
 
     // Clear organization defaultClientId if pointing to this client
     if (session.organization.defaultClientId === clientId) {
-      await db
+      await getDb()
         .update(organizations)
         .set({ defaultClientId: null })
         .where(eq(organizations.id, orgId));
     }
 
     // Delete client
-    await db
+    await getDb()
       .delete(clients)
       .where(and(eq(clients.id, clientId), eq(clients.orgId, orgId)));
 

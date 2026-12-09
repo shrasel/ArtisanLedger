@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices, invoiceItems } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -18,7 +18,7 @@ export async function POST(
     const orgId = session.organization.id;
 
     // Verify ownership
-    const existing = await db
+    const existing = await getDb()
       .select()
       .from(invoices)
       .where(and(eq(invoices.id, id), eq(invoices.orgId, orgId)))
@@ -29,8 +29,8 @@ export async function POST(
     }
 
     // Delete line items and invoice record
-    await db.delete(invoiceItems).where(eq(invoiceItems.invoiceId, id));
-    await db
+    await getDb().delete(invoiceItems).where(eq(invoiceItems.invoiceId, id));
+    await getDb()
       .delete(invoices)
       .where(and(eq(invoices.id, id), eq(invoices.orgId, orgId)));
 

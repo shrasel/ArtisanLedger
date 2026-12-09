@@ -1,7 +1,7 @@
 import React from 'react';
 import { NextRequest, NextResponse } from 'next/server';
 import { renderToBuffer } from '@react-pdf/renderer';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { invoices, invoiceItems, clients } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -49,7 +49,7 @@ export async function POST(
     }
 
     // Fetch invoice
-    const invList = await db
+    const invList = await getDb()
       .select()
       .from(invoices)
       .where(and(eq(invoices.id, id), eq(invoices.orgId, orgId)))
@@ -61,7 +61,7 @@ export async function POST(
     }
 
     // Fetch client
-    const clientList = await db
+    const clientList = await getDb()
       .select()
       .from(clients)
       .where(eq(clients.id, invoice.clientId))
@@ -73,7 +73,7 @@ export async function POST(
     }
 
     // Fetch line items for complete email breakdown & PDF attachment
-    const items = await db
+    const items = await getDb()
       .select()
       .from(invoiceItems)
       .where(eq(invoiceItems.invoiceId, invoice.id))
@@ -106,7 +106,7 @@ export async function POST(
 
     // Branch A: Explicit Manual Portal Link & PIN Generation (Do not send email)
     if (customBody.portalOnly) {
-      await db
+      await getDb()
         .update(invoices)
         .set({
           accessPasscode: hashedPin,
@@ -216,7 +216,7 @@ export async function POST(
     }
 
     // Commit SENT status & passcode only after email delivery succeeded
-    await db
+    await getDb()
       .update(invoices)
       .set({
         accessPasscode: hashedPin,

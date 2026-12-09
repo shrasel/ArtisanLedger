@@ -1,4 +1,4 @@
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { bankAccounts, organizations, type BankAccount } from '@/db/schema';
 import { eq, desc, asc } from 'drizzle-orm';
 
@@ -8,7 +8,7 @@ export { resolveInvoiceBankDetails, type ResolvedBankDetails } from './bankDetai
  * Fetch all bank accounts for an organization, ordered with the default account first.
  */
 export async function getOrgBankAccounts(orgId: string): Promise<BankAccount[]> {
-  return db
+  return getDb()
     .select()
     .from(bankAccounts)
     .where(eq(bankAccounts.orgId, orgId))
@@ -23,7 +23,7 @@ export async function syncOrgDefaultBankFields(orgId: string): Promise<void> {
   const accounts = await getOrgBankAccounts(orgId);
   const defaultAccount = accounts.find((a) => a.isDefault === 1) || accounts[0] || null;
 
-  await db
+  await getDb()
     .update(organizations)
     .set({
       bankName: defaultAccount?.bankName ?? null,

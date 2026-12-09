@@ -1,7 +1,7 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { desc, eq } from 'drizzle-orm';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { clients } from '@/db/schema';
 import { getSession } from '@/lib/auth';
 import { ClientWalletStack } from '@/components/settings/ClientWalletStack';
@@ -14,7 +14,7 @@ export default async function ClientsPage() {
     redirect('/login');
   }
 
-  const clientList = await db
+  const clientList = await getDb()
     .select()
     .from(clients)
     .where(eq(clients.orgId, session.organization.id))

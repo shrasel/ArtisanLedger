@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { bankAccounts } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -54,10 +54,10 @@ export async function POST(req: NextRequest) {
     const shouldBeDefault = parsed.data.isDefault || existing.length === 0;
 
     if (shouldBeDefault) {
-      await db.update(bankAccounts).set({ isDefault: 0 }).where(eq(bankAccounts.orgId, orgId));
+      await getDb().update(bankAccounts).set({ isDefault: 0 }).where(eq(bankAccounts.orgId, orgId));
     }
 
-    const [created] = await db
+    const [created] = await getDb()
       .insert(bankAccounts)
       .values({
         orgId,

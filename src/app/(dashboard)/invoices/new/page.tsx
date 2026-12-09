@@ -1,5 +1,5 @@
 import React from 'react';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { clients } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -23,11 +23,11 @@ export default async function NewInvoicePage({
   const orgId = session.organization.id;
 
   // Fetch clients for org
-  let clientList = await db.select().from(clients).where(eq(clients.orgId, orgId));
+  let clientList = await getDb().select().from(clients).where(eq(clients.orgId, orgId));
 
   // If no clients exist yet, seed a professional sample client
   if (clientList.length === 0) {
-    const [seededClient] = await db
+    const [seededClient] = await getDb()
       .insert(clients)
       .values({
         orgId,

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { bankAccounts } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -30,7 +30,7 @@ export async function PATCH(
     const { id } = await params;
     const orgId = session.organization.id;
 
-    const existing = await db
+    const existing = await getDb()
       .select()
       .from(bankAccounts)
       .where(and(eq(bankAccounts.id, id), eq(bankAccounts.orgId, orgId)))
@@ -50,10 +50,10 @@ export async function PATCH(
     }
 
     if (parsed.data.isDefault) {
-      await db.update(bankAccounts).set({ isDefault: 0 }).where(eq(bankAccounts.orgId, orgId));
+      await getDb().update(bankAccounts).set({ isDefault: 0 }).where(eq(bankAccounts.orgId, orgId));
     }
 
-    const [updated] = await db
+    const [updated] = await getDb()
       .update(bankAccounts)
       .set({
         label: parsed.data.label,
@@ -91,7 +91,7 @@ export async function DELETE(
     const { id } = await params;
     const orgId = session.organization.id;
 
-    const existing = await db
+    const existing = await getDb()
       .select()
       .from(bankAccounts)
       .where(and(eq(bankAccounts.id, id), eq(bankAccounts.orgId, orgId)))
@@ -102,7 +102,7 @@ export async function DELETE(
     }
 
     const wasDefault = existing[0].isDefault === 1;
-    await db
+    await getDb()
       .delete(bankAccounts)
       .where(and(eq(bankAccounts.id, id), eq(bankAccounts.orgId, orgId)));
 
@@ -110,7 +110,7 @@ export async function DELETE(
     if (wasDefault) {
       const remaining = await getOrgBankAccounts(orgId);
       if (remaining[0]) {
-        await db
+        await getDb()
           .update(bankAccounts)
           .set({ isDefault: 1 })
           .where(eq(bankAccounts.id, remaining[0].id));

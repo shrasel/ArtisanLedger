@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { clients, organizations } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
@@ -19,14 +19,14 @@ export async function POST(req: NextRequest) {
     }
 
     // Check count of existing clients
-    const existing = await db.select().from(clients).where(eq(clients.orgId, orgId));
+    const existing = await getDb().select().from(clients).where(eq(clients.orgId, orgId));
     const shouldBeDefault = isDefault || existing.length === 0;
 
     if (shouldBeDefault && existing.length > 0) {
-      await db.update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, orgId));
+      await getDb().update(clients).set({ isDefault: 0 }).where(eq(clients.orgId, orgId));
     }
 
-    const [client] = await db
+    const [client] = await getDb()
       .insert(clients)
       .values({
         orgId,
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       .returning();
 
     if (shouldBeDefault) {
-      await db.update(organizations).set({ defaultClientId: client.id }).where(eq(organizations.id, orgId));
+      await getDb().update(organizations).set({ defaultClientId: client.id }).where(eq(organizations.id, orgId));
     }
 
     return NextResponse.json({ success: true, client });

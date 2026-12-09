@@ -102,6 +102,29 @@ assert.ok(
     utilsSrc.includes('export function addDaysToDateString'),
   'utils.ts must implement formatInvoiceNumber, resolveTermsDays, and addDaysToDateString'
 );
+const postgresSchemaSource = fs.readFileSync(path.join(rootDir, 'src/db/schema.ts'), 'utf8');
+const postgresClientSource = fs.readFileSync(path.join(rootDir, 'src/db/index.ts'), 'utf8');
+const migrationSource = fs.readFileSync(
+  path.join(rootDir, 'scripts/migrate-sqlite-to-postgres.js'),
+  'utf8'
+);
+assert.ok(
+  postgresSchemaSource.includes("from 'drizzle-orm/pg-core'") &&
+    postgresSchemaSource.includes('pgTable'),
+  'Application schema must use Postgres table definitions'
+);
+assert.ok(
+  postgresClientSource.includes('@neondatabase/serverless') &&
+    postgresClientSource.includes('export function getDb') &&
+    !postgresClientSource.includes('better-sqlite3'),
+  'Application runtime must use lazy Neon Postgres access rather than SQLite'
+);
+assert.ok(
+  migrationSource.includes('ON CONFLICT (id) DO NOTHING') &&
+    migrationSource.includes('Count mismatch') &&
+    migrationSource.includes('Refusing to merge'),
+  'SQLite importer must be idempotent and verify target row counts'
+);
 console.log('  ✓ Passed: WAL mode active, FKs enforced, and all schema tables/columns verified.\n');
 
 // ---------------------------------------------------------------------------

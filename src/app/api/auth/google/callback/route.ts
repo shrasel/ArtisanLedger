@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/db';
+import { getDb } from '@/db';
 import { organizations, users } from '@/db/schema';
 import { createSession, hashPassword, verifyGoogleOAuthState } from '@/lib/auth';
 import { eq } from 'drizzle-orm';
@@ -66,9 +66,9 @@ export async function GET(request: NextRequest) {
       return authErrorRedirect(request, mode, 'Use a Google account with a verified email address.');
     }
 
-    const existing = await db.select().from(users).where(eq(users.email, email)).limit(1);
+    const existing = await getDb().select().from(users).where(eq(users.email, email)).limit(1);
     const user = existing[0] || (
-      await db
+      await getDb()
         .insert(users)
         .values({
           email,
@@ -80,7 +80,7 @@ export async function GET(request: NextRequest) {
     )[0];
 
     await createSession(user.id);
-    const organization = await db
+    const organization = await getDb()
       .select()
       .from(organizations)
       .where(eq(organizations.userId, user.id))

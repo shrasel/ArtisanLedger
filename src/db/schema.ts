@@ -1,7 +1,7 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { pgTable, text, integer } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
-export const users = sqliteTable('users', {
+export const users = pgTable('users', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
@@ -9,7 +9,7 @@ export const users = sqliteTable('users', {
   createdAt: text('created_at').default(sql`(CURRENT_TIMESTAMP)`),
 });
 
-export const organizations = sqliteTable('organizations', {
+export const organizations = pgTable('organizations', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   entityType: text('entity_type').default('FIRM'), // 'INDIVIDUAL' | 'FIRM'
@@ -60,7 +60,7 @@ export const organizations = sqliteTable('organizations', {
   createdAt: text('created_at').default(sql`(CURRENT_TIMESTAMP)`),
 });
 
-export const clients = sqliteTable('clients', {
+export const clients = pgTable('clients', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   orgId: text('org_id').notNull().references(() => organizations.id, { onDelete: 'cascade' }),
   name: text('name').notNull(),
@@ -73,7 +73,7 @@ export const clients = sqliteTable('clients', {
   createdAt: text('created_at').default(sql`(CURRENT_TIMESTAMP)`),
 });
 
-export const bankAccounts = sqliteTable('bank_accounts', {
+export const bankAccounts = pgTable('bank_accounts', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   orgId: text('org_id').notNull().references(() => organizations.id, { onDelete: 'cascade' }),
   label: text('label').notNull(),
@@ -87,7 +87,7 @@ export const bankAccounts = sqliteTable('bank_accounts', {
   createdAt: text('created_at').default(sql`(CURRENT_TIMESTAMP)`),
 });
 
-export const invoices = sqliteTable('invoices', {
+export const invoices = pgTable('invoices', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   orgId: text('org_id').notNull().references(() => organizations.id, { onDelete: 'cascade' }),
   clientId: text('client_id').notNull().references(() => clients.id),
@@ -117,7 +117,7 @@ export const invoices = sqliteTable('invoices', {
   createdAt: text('created_at').default(sql`(CURRENT_TIMESTAMP)`),
 });
 
-export const invoiceItems = sqliteTable('invoice_items', {
+export const invoiceItems = pgTable('invoice_items', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   invoiceId: text('invoice_id').notNull().references(() => invoices.id, { onDelete: 'cascade' }),
   description: text('description').notNull(),

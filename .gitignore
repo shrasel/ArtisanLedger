@@ -117,3 +117,6 @@ ehthumbs_vista.db
 *.swp
 *.swo
 *~
+.vercel
+.env*
+!.env.example
