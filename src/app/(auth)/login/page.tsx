@@ -3,12 +3,17 @@
 import React, { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { loginAction } from '../actions';
-import { ArrowRight, Loader2, KeyRound } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Chrome, Loader2 } from 'lucide-react';
 import { ArtisanLogo } from '@/components/brand/ArtisanLogo';
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+
+  React.useEffect(() => {
+    const authError = new URLSearchParams(window.location.search).get('error');
+    if (authError) setError(authError);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -26,6 +31,13 @@ export default function LoginPage() {
   return (
     <main id="main-content" className="min-h-screen bg-obsidian text-paper flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] p-6 sm:p-8 md:p-10 relative">
+        <Link
+          href="/"
+          className="absolute left-4 top-4 inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink-primary sm:left-6 sm:top-6"
+        >
+          <ArrowLeft className="h-3 w-3" aria-hidden="true" />
+          <span>Home</span>
+        </Link>
         {/* Top Ledger Motif */}
         <div className="text-center pb-6 mb-6 border-b border-bone">
           <ArtisanLogo size="md" className="justify-center mb-3" onPaper />
@@ -109,8 +121,22 @@ export default function LoginPage() {
           </div>
         </form>
 
+        <div className="my-6 flex items-center gap-3" aria-hidden="true">
+          <div className="h-px flex-1 bg-bone" />
+          <span className="text-[10px] font-mono uppercase tracking-wider text-ink-ghost">or</span>
+          <div className="h-px flex-1 bg-bone" />
+        </div>
+
+        <a
+          href="/api/auth/google?mode=login"
+          className="flex w-full items-center justify-center gap-2 rounded-[1px] border border-bone bg-paper-dark px-4 py-3 font-sans text-sm font-semibold text-ink-primary transition-colors hover:bg-bone/60"
+        >
+          <Chrome className="h-4 w-4" aria-hidden="true" />
+          <span>Continue with Google</span>
+        </a>
+
         <div className="mt-8 pt-4 border-t border-bone flex items-center justify-between text-xs font-sans text-ink-secondary">
-          <span>New practitioner?</span>
+          <span>New here?</span>
           <Link
             href="/register"
             className="py-1 font-mono text-xs uppercase tracking-wider text-ink-primary hover:underline font-semibold"

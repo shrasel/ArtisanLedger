@@ -378,6 +378,31 @@ assert.ok(
   invoicesPageSource.includes('md:hidden') && invoicesPageSource.includes('hidden md:block'),
   'Invoices page must render mobile cards (md:hidden) and desktop table (hidden md:block)'
 );
+
+const googleAuthRouteSource = fs.readFileSync(
+  path.join(rootDir, 'src', 'app', 'api', 'auth', 'google', 'callback', 'route.ts'),
+  'utf8'
+);
+const loginPageSource = fs.readFileSync(
+  path.join(rootDir, 'src', 'app', '(auth)', 'login', 'page.tsx'),
+  'utf8'
+);
+const registerPageSource = fs.readFileSync(
+  path.join(rootDir, 'src', 'app', '(auth)', 'register', 'page.tsx'),
+  'utf8'
+);
+assert.ok(
+  googleAuthRouteSource.includes('jwtVerify') &&
+    googleAuthRouteSource.includes('email_verified') &&
+    googleAuthRouteSource.includes('GOOGLE_CLIENT_SECRET'),
+  'Google OAuth callback must verify the Google ID token and require a verified email'
+);
+assert.ok(
+  loginPageSource.includes('href="/"') &&
+    loginPageSource.includes('/api/auth/google?mode=login') &&
+    registerPageSource.includes('/api/auth/google?mode=signup'),
+  'Auth screens must link home and offer Google sign-in or account creation'
+);
 console.log('  ✓ Passed: Editorial color palette, light/dark contrast, and universal responsive layouts verified.\n');
 
 // ---------------------------------------------------------------------------

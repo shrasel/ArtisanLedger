@@ -16,6 +16,9 @@ const SESSION_SECRET = new TextEncoder().encode(
 );
 const SESSION_COOKIE_NAME = 'arch_session';
 const SESSION_EXPIRY = '7d';
+const GOOGLE_OAUTH_STATE_EXPIRY = '10m';
+
+export type GoogleOAuthMode = 'login' | 'signup';
 
 export async function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 10);
@@ -40,6 +43,26 @@ export async function createSession(userId: string) {
     path: '/',
     maxAge: 60 * 60 * 24 * 7, // 7 days
   });
+}
+
+export async function createGoogleOAuthState(mode: GoogleOAuthMode) {
+  return new SignJWT({ mode, provider: 'google' })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setIssuedAt()
+    .setExpirationTime(GOOGLE_OAUTH_STATE_EXPIRY)
+    .sign(SESSION_SECRET);
+}
+
+export async function verifyGoogleOAuthState(state: string): Promise<GoogleOAuthMode | null> {
+  try {
+    const { payload } = await jwtVerify(state, SESSION_SECRET);
+    if (payload.provider !== 'google' || (payload.mode !== 'login' && payload.mode !== 'signup')) {
+      return null;
+    }
+    return payload.mode;
+  } catch {
+    return null;
+  }
 }
 
 export async function destroySession() {
