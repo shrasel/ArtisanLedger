@@ -400,8 +400,27 @@ assert.ok(
 assert.ok(
   loginPageSource.includes('href="/"') &&
     loginPageSource.includes('/api/auth/google?mode=login') &&
-    registerPageSource.includes('/api/auth/google?mode=signup'),
-  'Auth screens must link home and offer Google sign-in or account creation'
+    registerPageSource.includes('/api/auth/google?mode=signup') &&
+    registerPageSource.includes('register-fullname') &&
+    registerPageSource.includes('register-email') &&
+    registerPageSource.includes('register-password'),
+  'Auth screens must link home, offer Google, and preserve email account creation'
+);
+
+const publicPlaygroundPath = path.join(
+  rootDir,
+  'src',
+  'components',
+  'marketing',
+  'PublicInvoicePlayground.tsx'
+);
+const publicPlaygroundSource = fs.readFileSync(publicPlaygroundPath, 'utf8');
+assert.ok(
+  publicPlaygroundSource.includes("'use client'") &&
+    publicPlaygroundSource.includes('LineItemEditor') &&
+    publicPlaygroundSource.includes('Nothing is saved') &&
+    !publicPlaygroundSource.includes('fetch('),
+  'Public invoice playground must be editable client-side and make no network request'
 );
 console.log('  ✓ Passed: Editorial color palette, light/dark contrast, and universal responsive layouts verified.\n');
 

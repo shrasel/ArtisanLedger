@@ -6,15 +6,12 @@ import {
   FileText,
   ShieldCheck,
   Sparkles,
-  Download,
   ArrowRight,
-  Landmark,
   Scale,
-  CheckCircle2,
 } from 'lucide-react';
-import { StatusStamp } from '@/components/invoice/StatusStamp';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { ArtisanLogo } from '@/components/brand/ArtisanLogo';
+import { PublicInvoicePlayground } from '@/components/marketing/PublicInvoicePlayground';
 
 export const dynamic = 'force-dynamic';
 
@@ -94,98 +91,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-      {/* Tactile Living Paper Preview */}
-      <section className="px-4 pb-20 max-w-4xl mx-auto w-full">
-        <div className="bg-paper text-ink-primary border border-bone shadow-sheet rounded-[2px] p-6 sm:p-12 relative overflow-hidden">
-          <div className="border-b-2 border-ink-primary pb-4 mb-6 flex items-start justify-between">
-            <div>
-              <span className="text-[9px] font-mono uppercase tracking-[0.25em] text-ink-secondary block">
-                EXAMPLE &bull; INVOICE
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary">
-                Atelier Vance Architecture
-              </h2>
-              <p className="text-xs font-mono text-ink-secondary">Document No. INV-1084</p>
-            </div>
-            <StatusStamp status="PAID" size="sm" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 pb-6 mb-6 border-b border-bone text-xs font-sans">
-            <div>
-              <span className="text-[9px] font-mono uppercase tracking-wider text-ink-ghost block mb-0.5">
-                Issued By
-              </span>
-              <p className="font-serif font-bold text-ink-primary">Atelier Vance Architects</p>
-              <p className="text-ink-secondary">740 Broadway, 12th Floor, New York</p>
-            </div>
-            <div>
-              <span className="text-[9px] font-mono uppercase tracking-wider text-ink-ghost block mb-0.5">
-                Billed To
-              </span>
-              <p className="font-serif font-bold text-ink-primary">Metro Studio Architecture</p>
-              <p className="text-ink-secondary">Attn: Sarah Jenkins, Principal</p>
-            </div>
-          </div>
-
-          {/* Sample Table */}
-          <div className="space-y-2 mb-6 font-mono text-xs">
-            <div className="flex justify-between pb-1 border-b border-ink-primary text-[10px] uppercase font-bold text-ink-secondary">
-              <span>Scope of Deliverable</span>
-              <span>Total</span>
-            </div>
-            <div className="flex justify-between py-1 border-b border-bone/60">
-              <span className="font-serif text-ink-primary">Schematic Site Masterplan & Spatial Study</span>
-              <span className="font-bold text-ink-primary">$8,500.00</span>
-            </div>
-            <div className="flex justify-between py-1 border-b border-bone/60">
-              <span className="font-serif text-ink-primary">16 Hours Structural CAD Modeling ($150/hr)</span>
-              <span className="font-bold text-ink-primary">$2,400.00</span>
-            </div>
-          </div>
-
-          <div className="flex justify-end pt-2 mb-8">
-            <div className="w-60 space-y-1 text-right">
-              <div className="flex justify-between text-xs font-mono text-ink-secondary">
-                <span>Subtotal</span>
-                <span>$10,900.00</span>
-              </div>
-              <div className="flex justify-between text-xs font-mono text-ink-secondary">
-                <span>Tax (8.25%)</span>
-                <span>$899.25</span>
-              </div>
-              <div className="flex justify-between text-sm font-mono font-bold text-ink-primary pt-2 border-t border-ink-primary">
-                <span>Total Balance Due</span>
-                <span>$11,799.25</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Tear-off wire stub */}
-          <div className="border-t border-dashed border-ink-ghost/60 pt-4 text-[10px] font-mono text-ink-secondary">
-            <div className="text-center text-[9px] uppercase tracking-[0.2em] text-ink-ghost mb-2">
-              &bull; Payment details &bull;
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-paper-dark p-3 border border-bone">
-              <div>
-                <span className="text-ink-ghost block text-[8px] uppercase">Bank</span>
-                <span className="font-bold text-ink-primary">J.P. Morgan Chase</span>
-              </div>
-              <div>
-                <span className="text-ink-ghost block text-[8px] uppercase">Holder</span>
-                <span className="font-bold text-ink-primary">Atelier Vance LLC</span>
-              </div>
-              <div>
-                <span className="text-ink-ghost block text-[8px] uppercase">Routing (ABA)</span>
-                <span className="font-bold text-ink-primary">021000021</span>
-              </div>
-              <div>
-                <span className="text-ink-ghost block text-[8px] uppercase">Account</span>
-                <span className="font-bold text-ink-primary">••••••4412</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PublicInvoicePlayground />
 
       {/* Feature Pillar Highlights */}
       <section className="border-t border-obsidian-border bg-obsidian-light py-16 px-4 sm:px-6 lg:px-8">
