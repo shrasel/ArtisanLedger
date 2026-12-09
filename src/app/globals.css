@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 :root {
+  /* Local-first font stacks keep production builds independent of third-party font requests. */
+  --font-newsreader: Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, serif;
+  --font-geist-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
   /* Default color-scheme declaration */
   color-scheme: light dark;
 

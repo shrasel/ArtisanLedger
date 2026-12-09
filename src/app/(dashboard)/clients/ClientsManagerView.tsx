@@ -306,10 +306,10 @@ export function ClientsManagerView({
         <div className="p-12 text-center border border-dashed border-obsidian-border rounded-[2px] bg-obsidian-light/30">
           <Users className="w-10 h-10 text-ink-ghost mx-auto mb-3 opacity-50" />
           <h3 className="font-serif text-lg font-bold text-paper mb-1">
-            No Clients Enrolled
+            No clients yet
           </h3>
           <p className="text-xs font-sans text-bone-dark max-w-md mx-auto mb-6">
-            Register clients to easily assign deliverables, set default recipients, and dispatch encrypted invoice portals.
+            Add a client to assign invoices, set a default recipient, and send invoices securely.
           </p>
           <button
             type="button"
@@ -317,7 +317,7 @@ export function ClientsManagerView({
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-wider text-obsidian bg-bone hover:bg-paper font-semibold rounded-[2px]"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Enroll First Client</span>
+            <span>Add your first client</span>
           </button>
         </div>
       ) : (

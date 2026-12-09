@@ -1,28 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-newsreader',
-});
-
-const geistSans = Geist({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-geist-sans',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-geist-mono',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -34,9 +11,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Artisan Ledger — Self-Hosted Archival Invoicing Platform',
+  title: 'Artisan Ledger — Professional invoicing for independent firms',
   description:
-    'Minimalist, tactile, archival legal document invoicing platform with zero floating-point currency precision, tokenized PIN delivery, and server-side PDF generation.',
+    'Create polished invoices, organize client records, and securely share documents from one focused workspace.',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -59,7 +36,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className=""
     >
       <head>
         <meta name="color-scheme" content="light dark" />

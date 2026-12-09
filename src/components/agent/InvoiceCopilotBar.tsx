@@ -87,17 +87,17 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
               <Sparkles className="w-3 h-3" aria-hidden="true" />
             </span>
             <span className="font-semibold tracking-wider uppercase text-status-brass">
-              Intent-to-Invoice Copilot
+              Create from a description
             </span>
             <span className="hidden sm:inline text-ink-ghost group-hover:text-bone-dark">
-              &mdash; Draft entire invoices from natural language
+              &mdash; Turn a short brief into an invoice draft
             </span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            aria-label="Open Intent-to-Invoice Copilot (Command+K)"
+            aria-label="Open invoice draft assistant (Command+K)"
             className="min-h-[30px] flex items-center gap-1 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-ghost bg-obsidian border border-obsidian-border rounded-[1px]"
           >
             <Command className="w-3 h-3" aria-hidden="true" />
@@ -114,7 +114,7 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
                 htmlFor="copilot-prompt-input"
                 className="font-serif text-sm font-bold tracking-wide text-paper"
               >
-                Artisan Ledger &bull; Intent-to-Invoice Copilot
+                Create invoice draft
               </label>
             </div>
             <button
@@ -187,7 +187,7 @@ export function InvoiceCopilotBar({ onApplyDraft }: InvoiceCopilotBarProps) {
       {appliedNotice && (
         <div className="mt-2 p-2 bg-status-hunter/10 border border-status-hunter text-status-hunter text-xs font-mono flex items-center gap-2 rounded-[1px]">
           <Check className="w-3.5 h-3.5" />
-          <span>Invoice draft populated from Copilot intent! Review and adjust below.</span>
+          <span>Draft applied. Review the details below before saving or sending.</span>
         </div>
       )}
     </div>

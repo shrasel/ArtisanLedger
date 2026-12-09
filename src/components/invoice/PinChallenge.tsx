@@ -143,10 +143,10 @@ export function PinChallenge({
         {/* Envelope Title */}
         <div className="text-center mb-6">
           <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-secondary block mb-1">
-            PROTECTED FINANCIAL DISPATCH
+            SECURE INVOICE ACCESS
           </span>
           <h2 className="font-serif text-2xl font-bold text-ink-primary">
-            Archival Verification Gate
+            Enter your access code
           </h2>
           <p className="text-xs font-sans text-ink-secondary mt-1">
             Invoice <span className="font-mono font-semibold text-ink-primary">{invoiceNumber}</span> issued by{' '}
@@ -285,7 +285,7 @@ export function PinChallenge({
                 </>
               ) : (
                 <>
-                  <span>Authenticate & Unlock Sheet</span>
+                  <span>View invoice</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
@@ -296,7 +296,7 @@ export function PinChallenge({
         {/* Security Assurance */}
         <div className="mt-8 pt-4 border-t border-bone text-center">
           <p className="text-[10px] font-mono text-ink-ghost uppercase tracking-wider">
-            256-Bit Encrypted Archival Access Gateway &bull; Artisan Ledger
+            Secure invoice access &bull; Artisan Ledger
           </p>
         </div>
       </div>

@@ -101,13 +101,13 @@ export default async function InvoicesListPage({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-obsidian-border">
         <div>
           <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-ghost block mb-1">
-            ARCHIVAL REGISTRY &bull; CERTIFIED ENTRIES
+            INVOICES
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-paper">
-            Invoices &amp; Accounts Ledger
+            Your invoices
           </h1>
           <p className="text-xs font-sans text-bone-dark mt-1">
-            Manage living document records, tokenized dispatches, and certified remittances.
+            Create, send, and keep track of every client invoice.
           </p>
         </div>
 
@@ -124,7 +124,7 @@ export default async function InvoicesListPage({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <div className="p-4 sm:p-5 bg-obsidian-light border border-obsidian-border rounded-[2px] min-w-0">
           <span className="text-[10px] font-mono uppercase tracking-wider text-ink-ghost block mb-1">
-            Total Outstanding Receivables
+            Outstanding
           </span>
           {kpiBuckets.length <= 1 ? (
             <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-status-brass break-words">
@@ -151,13 +151,13 @@ export default async function InvoicesListPage({
             </div>
           )}
           <span className="text-[10px] font-sans text-ink-ghost mt-1 block">
-            Across draft &amp; dispatched balances
+            Draft and sent invoices
           </span>
         </div>
 
         <div className="p-4 sm:p-5 bg-obsidian-light border border-obsidian-border rounded-[2px] min-w-0">
           <span className="text-[10px] font-mono uppercase tracking-wider text-ink-ghost block mb-1">
-            Certified Paid Revenue
+            Paid
           </span>
           {kpiBuckets.length <= 1 ? (
             <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-status-hunter break-words">
@@ -184,20 +184,20 @@ export default async function InvoicesListPage({
             </div>
           )}
           <span className="text-[10px] font-sans text-ink-ghost mt-1 block">
-            Verified remittances cleared
+            Payments marked as received
           </span>
         </div>
 
         <div className="p-4 sm:p-5 bg-obsidian-light border border-obsidian-border rounded-[2px] min-w-0">
           <span className="text-[10px] font-mono uppercase tracking-wider text-ink-ghost block mb-1">
-            Active Token Dispatches
+            Shared with clients
           </span>
           <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-paper">
             {totalDispatchedCount.toLocaleString('en-US')}{' '}
             <span className="text-xs font-sans text-ink-ghost font-normal">in flight</span>
           </div>
           <span className="text-[10px] font-sans text-ink-ghost mt-1 block">
-            Encrypted client access links
+            Invoices currently sent or viewed
           </span>
         </div>
       </div>
@@ -270,10 +270,10 @@ export default async function InvoicesListPage({
         <div className="p-8 sm:p-12 text-center border border-dashed border-obsidian-border rounded-[2px] bg-obsidian-light/30">
           <FileSpreadsheet className="w-10 h-10 text-ink-ghost mx-auto mb-3 opacity-50" />
           <h3 className="font-serif text-lg font-bold text-paper mb-1">
-            No Archival Invoices Found
+            No invoices found
           </h3>
           <p className="text-xs font-sans text-bone-dark max-w-md mx-auto mb-6">
-            There are no invoices matching the selected criteria. Draft your first living document with the Intent-to-Invoice Copilot.
+            There are no invoices matching these filters. Create one to get started.
           </p>
           <Link
             href="/invoices/new"

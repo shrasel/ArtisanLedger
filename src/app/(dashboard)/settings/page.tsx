@@ -29,13 +29,13 @@ export default async function SettingsPage() {
       {/* Header */}
       <div className="pb-6 border-b border-obsidian-border">
         <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-ghost block mb-1">
-          CONFIGURATIONS &bull; FIRM STANDARDS
+          SETTINGS
         </span>
         <h1 className="font-serif text-3xl md:text-4xl font-bold tracking-tight text-paper">
-          Ledger & Payout Settings
+          Workspace settings
         </h1>
         <p className="text-xs font-sans text-bone-dark mt-1">
-          Configure banking wire instructions, default currencies, invoice numbering, letterhead, and default billing client.
+          Set payment details, invoice defaults, branding, and delivery preferences.
         </p>
       </div>
 

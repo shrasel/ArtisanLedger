@@ -42,9 +42,9 @@ export default async function DashboardLayout({
         {children}
       </main>
 
-      {/* Bottom Archival Ledger Bar */}
+      {/* Application footer */}
       <footer className="border-t border-obsidian-border bg-obsidian-light/50 py-4 px-4 text-center font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-ink-ghost">
-        Artisan Ledger &bull; Standard WAL Mode &bull; Integer Cent Precision &bull; Archival Invoicing Engine
+        Artisan Ledger &bull; Professional invoicing for independent firms
       </footer>
     </div>
   );

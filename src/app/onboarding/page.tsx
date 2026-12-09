@@ -79,7 +79,7 @@ export default function OnboardingPage() {
         <div className="mb-8 pb-6 border-b border-bone">
           <div className="flex items-center justify-between gap-2 mb-4">
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-secondary">
-              PRACTITIONER SETUP &bull; STEP {step} OF 3
+              SETUP &bull; STEP {step} OF 3
             </span>
             <span className="text-xs font-mono font-bold text-ink-primary">
               ARTISAN LEDGER
@@ -88,9 +88,9 @@ export default function OnboardingPage() {
 
           <div className="grid grid-cols-3 gap-2">
             {[
-              { num: 1, label: 'User Profile', icon: User },
-              { num: 2, label: 'Firm Identity', icon: Building2 },
-              { num: 3, label: 'Remittance & Wire', icon: Landmark },
+              { num: 1, label: 'Your details', icon: User },
+              { num: 2, label: 'Business', icon: Building2 },
+              { num: 3, label: 'Payment details', icon: Landmark },
             ].map((s) => {
               const Icon = s.icon;
               const isActive = step === s.num;
@@ -141,10 +141,10 @@ export default function OnboardingPage() {
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="mb-4">
                 <h2 className="font-serif text-2xl font-bold text-ink-primary">
-                  Step 1: Practitioner Credentials
+                  Step 1: Your details
                 </h2>
                 <p className="text-xs font-sans text-ink-secondary mt-1">
-                  Enter your administrative and direct contact details.
+                  Add the contact details you want associated with your workspace.
                 </p>
               </div>
 
@@ -326,10 +326,10 @@ export default function OnboardingPage() {
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="mb-4">
                 <h2 className="font-serif text-2xl font-bold text-ink-primary">
-                  Step 3: Remittance & Wire Instructions
+                  Step 3: Payment details
                 </h2>
                 <p className="text-xs font-sans text-ink-secondary mt-1">
-                  Printed in the tear-off bank remittance stub at the foot of each document.
+                  These details can appear on invoices to help clients pay you.
                 </p>
               </div>
 
@@ -442,7 +442,7 @@ export default function OnboardingPage() {
                 </>
               ) : step === 3 ? (
                 <>
-                  <span>Complete Setup &amp; Launch Ledger</span>
+                  <span>Finish setup</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </>
               ) : (

@@ -355,8 +355,10 @@ assert.ok(fs.existsSync(navHeaderPath), 'NavHeader.tsx must exist for responsive
 const navHeaderSource = fs.readFileSync(navHeaderPath, 'utf8');
 assert.ok(
   navHeaderSource.includes('aria-label="Mobile Navigation"') &&
-    navHeaderSource.includes('aria-label="Primary Navigation"'),
-  'NavHeader.tsx must provide both Mobile and Primary navigation bars'
+    navHeaderSource.includes('aria-label="Primary Navigation"') &&
+    navHeaderSource.includes("href: '/clients'") &&
+    navHeaderSource.includes("label: 'Clients'"),
+  'NavHeader.tsx must provide primary/mobile navigation including Clients'
 );
 
 const invoicesPageSource = fs.readFileSync(
@@ -559,8 +561,11 @@ assert.ok(
 
 const rootLayoutSource = fs.readFileSync(path.join(rootDir, 'src/app/layout.tsx'), 'utf8');
 assert.ok(
-  rootLayoutSource.includes('next/font/google') && rootLayoutSource.includes('#main-content'),
-  'RootLayout must self-host fonts via next/font/google and provide #main-content skip link'
+  !rootLayoutSource.includes('next/font/google') &&
+    rootLayoutSource.includes('#main-content') &&
+    cssSource.includes('--font-newsreader:') &&
+    cssSource.includes('--font-geist-sans:'),
+  'RootLayout must avoid build-time remote fonts, retain the skip link, and use local-first font stacks'
 );
 
 const onboardingSource = fs.readFileSync(

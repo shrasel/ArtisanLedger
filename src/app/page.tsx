@@ -54,7 +54,7 @@ export default async function HomePage() {
               className="px-2.5 sm:px-4 py-2 text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest text-obsidian bg-bone hover:bg-paper font-bold rounded-[2px] shadow-sm transition-colors whitespace-nowrap"
             >
               <span className="sm:hidden">Start &rarr;</span>
-              <span className="hidden sm:inline">Originate Ledger &rarr;</span>
+              <span className="hidden sm:inline">Get started &rarr;</span>
             </Link>
           </div>
         </div>
@@ -65,16 +65,16 @@ export default async function HomePage() {
         <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-obsidian-light border border-obsidian-border rounded-full text-[10px] font-mono uppercase tracking-[0.2em] text-status-brass mb-6">
             <Scale className="w-3 h-3" aria-hidden="true" />
-            <span>Archival Legal Document &amp; Remittance Engine</span>
+            <span>Clear invoicing for independent firms</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-6xl font-bold tracking-tight text-paper leading-[1.1] mb-6">
-            Financial Instruments for the <br className="hidden sm:inline" />
-            <span className="italic font-normal text-ink-secondary dark:text-bone">Modern Master Practitioner.</span>
+            Invoices that feel as considered <br className="hidden sm:inline" />
+            <span className="italic font-normal text-ink-secondary dark:text-bone">as the work behind them.</span>
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-bone-dark max-w-2xl mx-auto leading-relaxed mb-10">
-            Strictly devoid of generic SaaS bloat. Built on warm archival cotton canvas, zero floating-point cent arithmetic, cryptographic tokenized delivery gates, and server-side legal PDF streaming.
+            Create polished invoices, keep client records organized, and share documents securely—all from one focused workspace.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -82,14 +82,14 @@ export default async function HomePage() {
               href="/register"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-bone hover:bg-paper text-obsidian font-mono text-xs uppercase tracking-[0.2em] font-bold rounded-[2px] shadow-sheet transition-colors"
             >
-              <span>Begin Master Account</span>
+              <span>Create an account</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/login"
               className="inline-flex items-center gap-2 px-6 py-3.5 bg-obsidian-light hover:bg-obsidian-border border border-obsidian-border text-paper font-mono text-xs uppercase tracking-[0.2em] rounded-[2px] transition-colors"
             >
-              <span>Access Registry</span>
+              <span>Sign in</span>
             </Link>
           </div>
         </section>
@@ -100,7 +100,7 @@ export default async function HomePage() {
           <div className="border-b-2 border-ink-primary pb-4 mb-6 flex items-start justify-between">
             <div>
               <span className="text-[9px] font-mono uppercase tracking-[0.25em] text-ink-secondary block">
-                EXEMPLAR &bull; CERTIFIED DISPATCH
+                EXAMPLE &bull; INVOICE
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-primary">
                 Atelier Vance Architecture
@@ -163,7 +163,7 @@ export default async function HomePage() {
           {/* Tear-off wire stub */}
           <div className="border-t border-dashed border-ink-ghost/60 pt-4 text-[10px] font-mono text-ink-secondary">
             <div className="text-center text-[9px] uppercase tracking-[0.2em] text-ink-ghost mb-2">
-              &bull; Tear-Off Remittance Advice / Wire Transfer Stub &bull;
+              &bull; Payment details &bull;
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-paper-dark p-3 border border-bone">
               <div>
@@ -195,10 +195,10 @@ export default async function HomePage() {
               <FileText className="w-4 h-4" />
             </div>
             <h2 className="font-serif text-lg font-bold text-paper">
-              The Living Document Canvas
+              Thoughtful invoices
             </h2>
             <p className="text-xs font-sans text-bone-dark leading-relaxed">
-              No modal-heavy forms. Click and type directly onto warm cotton parchment with auto-calculating line items and reactive financial totals.
+              Edit every detail in one place, with line items and totals that update as you work.
             </p>
           </div>
 
@@ -207,10 +207,10 @@ export default async function HomePage() {
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             </div>
             <h2 className="font-serif text-lg font-bold text-paper">
-              Tokenized PIN Access Gate
+              Secure client access
             </h2>
             <p className="text-xs font-sans text-bone-dark leading-relaxed">
-              Each dispatch generates a secure nanoid link and 6-digit numeric PIN. Clients enter the passcode on an editorial envelope gate to unlock the document.
+              Share a private link protected by a six-digit PIN, so clients can view their invoice with confidence.
             </p>
           </div>
 
@@ -219,10 +219,10 @@ export default async function HomePage() {
               <Sparkles className="w-4 h-4" aria-hidden="true" />
             </div>
             <h2 className="font-serif text-lg font-bold text-paper">
-              Intent-to-Invoice Copilot
+              Faster first drafts
             </h2>
             <p className="text-xs font-sans text-bone-dark leading-relaxed">
-              Press Cmd+K and type plain instructions: &ldquo;Bill Acme $4,500 for Brand Identity and 12 hrs CAD drafting, Net 15&rdquo;. Instantly parses into structured state.
+              Describe an invoice in plain language, then review and refine the generated draft before sending.
             </p>
           </div>
         </div>
@@ -232,7 +232,7 @@ export default async function HomePage() {
       {/* Bottom Footer */}
       <footer className="mt-auto border-t border-obsidian-border py-8 px-4 text-center text-xs font-mono text-ink-ghost">
         <p className="tracking-widest uppercase text-[10px]">
-          Artisan Ledger &bull; Standard WAL SQLite &bull; Drizzle ORM &bull; React-PDF
+          Artisan Ledger &bull; Professional invoicing for independent firms
         </p>
       </footer>
     </div>

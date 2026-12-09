@@ -30,13 +30,13 @@ export default function LoginPage() {
         <div className="text-center pb-6 mb-6 border-b border-bone">
           <ArtisanLogo size="md" className="justify-center mb-3" onPaper />
           <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-secondary block mb-1">
-            FINANCIAL ACCESS TERMINAL
+            WELCOME BACK
           </span>
           <h1 className="font-serif text-3xl font-bold tracking-tight text-ink-primary">
             Artisan Ledger
           </h1>
           <p className="text-xs font-sans text-ink-secondary mt-1">
-            Sign in to access your certified ledger &amp; client dispatches.
+            Sign in to manage your invoices and clients.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function LoginPage() {
                 htmlFor="login-password"
                 className="text-[10px] font-sans uppercase font-bold tracking-wider text-ink-secondary"
               >
-                Master Password
+                Password
               </label>
             </div>
             <input
@@ -101,7 +101,7 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <span>Sign In to Ledger</span>
+                  <span>Sign in</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </>
               )}
@@ -115,7 +115,7 @@ export default function LoginPage() {
             href="/register"
             className="py-1 font-mono text-xs uppercase tracking-wider text-ink-primary hover:underline font-semibold"
           >
-            Create Ledger &rarr;
+            Create an account &rarr;
           </Link>
         </div>
       </div>

@@ -29,13 +29,13 @@ export default function RegisterPage() {
         <div className="text-center pb-6 mb-6 border-b border-bone">
           <ArtisanLogo size="md" className="justify-center mb-3" onPaper />
           <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-ink-secondary block mb-1">
-            ORIGINATE LEDGER ACCOUNT
+            GET STARTED
           </span>
           <h1 className="font-serif text-3xl font-bold tracking-tight text-ink-primary">
             Artisan Ledger
           </h1>
           <p className="text-xs font-sans text-ink-secondary mt-1">
-            Establish your certified firm registry &amp; billing authority.
+            Set up your workspace and start invoicing with confidence.
           </p>
         </div>
 
@@ -113,11 +113,11 @@ export default function RegisterPage() {
               {isPending ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span>Configuring Registry...</span>
+                  <span>Creating account...</span>
                 </>
               ) : (
                 <>
-                  <span>Initialize Firm Ledger</span>
+                  <span>Create account</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </>
               )}
