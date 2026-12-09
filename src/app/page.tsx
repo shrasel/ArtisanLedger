@@ -140,6 +140,10 @@ export default async function HomePage() {
         <p className="tracking-widest uppercase text-[10px]">
           Artisan Ledger &bull; Professional invoicing for independent firms
         </p>
+        <nav aria-label="Legal" className="mt-3 flex items-center justify-center gap-4 text-[10px] uppercase tracking-wider">
+          <Link href="/privacy" className="hover:text-paper transition-colors">Privacy</Link>
+          <Link href="/terms" className="hover:text-paper transition-colors">Terms</Link>
+        </nav>
       </footer>
     </div>
   );

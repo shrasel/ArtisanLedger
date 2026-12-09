@@ -238,6 +238,34 @@ html:not(.dark) :is(a, button, input, select, textarea, summary, [role="button"]
   scrollbar-width: none;
 }
 
+/* Public legal documents retain the paper surface while remaining easy to scan. */
+.legal-copy h2 {
+  margin-bottom: 0.75rem;
+  color: #18191B;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.legal-copy p + p {
+  margin-top: 0.9rem;
+}
+
+.legal-copy ul {
+  margin-top: 0.9rem;
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.legal-copy li + li {
+  margin-top: 0.5rem;
+}
+
+.legal-copy strong {
+  color: #18191B;
+}
+
 /* Print styling */
 @media print {
   body {

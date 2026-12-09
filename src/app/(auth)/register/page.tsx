@@ -92,6 +92,9 @@ export default function RegisterPage() {
           <Chrome className="h-4 w-4" aria-hidden="true" />
           <span>Continue with Google</span>
         </a>
+        <p className="mt-4 text-center text-[11px] leading-relaxed text-ink-secondary">
+          By creating an account, you agree to the <Link href="/terms" className="underline underline-offset-2 hover:text-ink-primary">Terms of Service</Link> and acknowledge the <Link href="/privacy" className="underline underline-offset-2 hover:text-ink-primary">Privacy Policy</Link>.
+        </p>
 
         <div className="mt-8 pt-4 border-t border-bone flex items-center justify-between text-xs font-sans text-ink-secondary">
           <span>Already registered?</span>

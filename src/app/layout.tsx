@@ -11,6 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://artledger.link'),
   title: 'Artisan Ledger — Professional invoicing for independent firms',
   description:
     'Create polished invoices, organize client records, and securely share documents from one focused workspace.',

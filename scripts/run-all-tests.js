@@ -423,6 +423,20 @@ assert.ok(
     !publicPlaygroundSource.includes('fetch('),
   'Public invoice playground must be centered, editable client-side, and make no network request'
 );
+
+const privacyPageSource = fs.readFileSync(path.join(rootDir, 'src', 'app', 'privacy', 'page.tsx'), 'utf8');
+const termsPageSource = fs.readFileSync(path.join(rootDir, 'src', 'app', 'terms', 'page.tsx'), 'utf8');
+const homePageSource = fs.readFileSync(path.join(rootDir, 'src', 'app', 'page.tsx'), 'utf8');
+assert.ok(
+  privacyPageSource.includes('Privacy Policy') &&
+    privacyPageSource.includes('Google sign-in') &&
+    privacyPageSource.includes('hashed access passcodes') &&
+    termsPageSource.includes('Terms of Service') &&
+    termsPageSource.includes('legal, tax, accounting, banking, or financial advice') &&
+    homePageSource.includes('href="/privacy"') &&
+    homePageSource.includes('href="/terms"'),
+  'Public Privacy and Terms pages must accurately describe the Service and be linked from the home page'
+);
 console.log('  ✓ Passed: Editorial color palette, light/dark contrast, and universal responsive layouts verified.\n');
 
 // ---------------------------------------------------------------------------
