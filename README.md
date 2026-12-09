@@ -2,12 +2,12 @@
 
 <div align="center">
 
-**Self-Hosted Archival Invoicing Platform for Independent Artisans, Creative Studios, Architects & Consultants**
+**Production-ready archival invoicing for independent artisans, creative studios, architects, and consultants**
 
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.0_App_Router-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![SQLite WAL](https://img.shields.io/badge/SQLite-WAL_Mode-003B57?style=flat-square&logo=sqlite)](https://sqlite.org/)
+[![Neon Postgres](https://img.shields.io/badge/Neon-Postgres-00E599?style=flat-square)](https://neon.tech/)
 [![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-0.38-C5F74F?style=flat-square)](https://orm.drizzle.team/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
@@ -35,7 +35,7 @@ Documents in Artisan Ledger render with the gravity of archival legal documents:
 | **PIN-Gated Recipient Portal** | Invoices are securely delivered via 24-char cryptographic token (`/view/[token]`) protected by a bcrypt-hashed 6-digit verification PIN. |
 | **Server-Side PDF Streaming** | Generates pixel-perfect, archival US Letter (`size="LETTER"`) PDFs via `@react-pdf/renderer` with embedded typography and perforated wire transfer stubs. |
 | **Natural Language AI Copilot** | Press `Cmd+K` anywhere in the app to draft full invoices using natural language instructions (supports OpenAI tool-calling with deterministic parser fallback). |
-| **Zero External Database Overhead** | Single-file embedded SQLite (`ledger.db`) running with `journal_mode = WAL`, `busy_timeout = 10000`, and `foreign_keys = ON`. Single-container deployment friendly. |
+| **Managed Postgres** | Separate Neon Postgres databases for Vercel staging and production, with Drizzle schema migrations and environment-scoped credentials. |
 
 ---
 
@@ -134,29 +134,9 @@ Visit [http://localhost:3000](http://localhost:3000) to open the platform.
 
 ---
 
-## ✦ Deployment & Self-Hosting
+## ✦ Deployment
 
-Artisan Ledger is designed for seamless zero-maintenance self-hosting via Docker or [Coolify](https://coolify.io).
-
-### Docker Deployment
-```bash
-# Build production Docker image
-docker build -t artisan-ledger .
-
-# Run with persistent SQLite volume
-docker run -d \
-  -p 3005:3005 \
-  -v artisan_data:/app/data \
-  -e DATABASE_URL=/app/data/ledger.db \
-  --name artisan-ledger \
-  artisan-ledger
-```
-
-### Self-Hosting on Coolify
-1. Connect your Git repository in Coolify.
-2. Select **Next.js** or **Dockerfile** deployment type.
-3. Attach a persistent storage volume pointing to the directory containing `ledger.db`.
-4. Configure domain and SSL (Let's Encrypt). Coolify will automatically handle zero-downtime rolling deploys.
+Vercel deploys `develop` to staging and `main` to production. Each environment has an isolated Neon Postgres database and environment-scoped credentials. Set `DATABASE_URL`, `SESSION_SECRET`, `APP_URL`, and any enabled provider credentials in Vercel before deployment.
 
 ---
 
