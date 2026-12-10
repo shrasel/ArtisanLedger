@@ -75,7 +75,7 @@ export default function RegisterPage() {
             <label htmlFor="register-password" className="mb-1 block text-[10px] font-sans font-bold uppercase tracking-wider text-ink-secondary">
               Password
             </label>
-            <input id="register-password" type="password" name="password" required minLength={6} autoComplete="new-password" placeholder="At least 6 characters" className="w-full rounded-[1px] border border-bone bg-paper-dark px-3 py-2.5 font-mono text-sm text-ink-primary transition-colors focus:border-ink-primary focus:outline-none" />
+            <input id="register-password" type="password" name="password" required minLength={8} autoComplete="new-password" placeholder="At least 6 characters" className="w-full rounded-[1px] border border-bone bg-paper-dark px-3 py-2.5 font-mono text-sm text-ink-primary transition-colors focus:border-ink-primary focus:outline-none" />
           </div>
           <button type="submit" disabled={isPending} className="flex w-full items-center justify-center gap-2 rounded-[1px] bg-ink-primary px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-black disabled:opacity-50">
             {isPending ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /><span>Creating account...</span></> : <><span>Create account</span><ArrowRight className="h-4 w-4" aria-hidden="true" /></>}
