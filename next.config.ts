@@ -2,6 +2,11 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ['better-sqlite3', '@react-pdf/renderer'],
+  // PDFKit loads standard fonts dynamically, so Next's tracer cannot discover them.
+  outputFileTracingIncludes: {
+    '/api/invoices/*/pdf': ['./node_modules/pdfkit/js/standard-fonts/**/*'],
+    '/api/invoices/*/dispatch': ['./node_modules/pdfkit/js/standard-fonts/**/*'],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: '4mb',
